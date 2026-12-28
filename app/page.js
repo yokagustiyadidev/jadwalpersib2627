@@ -1,8 +1,8 @@
 import { getData } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
-import { BAGAN_ACL_TWO } from "../lib/bagan.js";
 import Countdown from "./countdown.js";
 import SearchMatches from "./search.js";
+import PersibCharts from "./charts.js";
 
 export const dynamic = "force-dynamic";
 
@@ -424,6 +424,13 @@ export default async function HomePage({ searchParams }) {
           );
           return (
             <>
+              <section className="section" id="grafik-persib">
+                <div className="section-head">
+                  <h2 className="section-title display">Grafik Permainan Persib</h2>
+                  <div className="section-note">Super League · dari hasil laga</div>
+                </div>
+                <PersibCharts matches={data.matches} />
+              </section>
               <section className="section" id="top-skor">
                 <div className="section-head">
                   <h2 className="section-title display">Pencetak Gol Terbanyak</h2>
@@ -478,25 +485,89 @@ export default async function HomePage({ searchParams }) {
           });
         })() : null}
 
-        {tab === "bagan" ? (
-        <section className="section" id="bagan-acl-two">
-          <div className="section-head">
-            <h2 className="section-title display">Bagan ACL Two</h2>
-            <div className="section-note">Ketuk gambar untuk membuka penuh</div>
-          </div>
-          <a href={BAGAN_ACL_TWO} target="_blank" rel="noreferrer" className="bagan-link">
-            <img
-              src={BAGAN_ACL_TWO}
-              alt="Bagan babak gugur ACL Two wilayah Barat dan Timur sampai final"
-              className="bagan-img"
-            />
-          </a>
-          <p className="score-hint" style={{ marginTop: 12 }}>
-            Wilayah Barat di kiri, Wilayah Timur di kanan, final 15 Mei 2027 di tengah.
-            Persib menghadapi BG Pathum United pada 11 dan 18 Februari 2027.
-          </p>
-        </section>
-        ) : null}
+        {tab === "bagan" ? (() => {
+          const bracket = data.bracket || [];
+          const rounds = [["16-besar", "16 Besar"], ["perempat-final", "Perempat Final"], ["semifinal", "Semifinal"]];
+          const scoreBox = (v) => (
+            <span className={`tie-score${v === null || v === undefined ? " tie-score-empty" : ""}`}>
+              {v === null || v === undefined ? "–" : v}
+            </span>
+          );
+          const teamRow = (tie, side) => {
+            const team = side === 1 ? tie.team1 : tie.team2;
+            const logo = side === 1 ? tie.logo1 : tie.logo2;
+            const leg1 = side === 1 ? tie.leg1_team1 : tie.leg1_team2;
+            const leg2 = side === 1 ? tie.leg2_team1 : tie.leg2_team2;
+            const isWinner = tie.winner && team && tie.winner === team;
+            const isPersib = team && team.startsWith("Persib");
+            return (
+              <div className={`tie-team${isWinner ? " tie-winner" : ""}${isPersib ? " tie-persib" : ""}`}>
+                {logo ? <Logo name={logo} alt="" className="tie-logo" /> : <span className="tie-logo tie-logo-empty" />}
+                <span className="tie-name">{team || "Pemenang"}</span>
+                {scoreBox(leg1)}
+                {tie.round === "final" ? null : scoreBox(leg2)}
+              </div>
+            );
+          };
+          const tieCard = (tie) => (
+            <article key={tie.id} className={`tie-card${tie.id === "timur-16-3" ? " tie-highlight" : ""}${tie.round === "final" ? " tie-final" : ""}`}>
+              <div className="tie-head">
+                <span>{tie.round === "final" ? "Final" : tie.region === "timur" ? "Wilayah Timur" : "Wilayah Barat"}</span>
+                <span className="tie-legs">{tie.round === "final" ? "Skor" : "L1 · L2"}</span>
+              </div>
+              {teamRow(tie, 1)}
+              {teamRow(tie, 2)}
+              {tie.note ? <div className="tie-note">{tie.note}</div> : null}
+            </article>
+          );
+          const regionBlock = (region, title) => (
+            <section className="section" key={region} id={`bagan-${region}`}>
+              <div className="section-head">
+                <h2 className="section-title display">{title}</h2>
+                <div className="section-note">Dua leg kandang-tandang</div>
+              </div>
+              <div className="bracket-grid">
+                {rounds.map(([round, label]) => (
+                  <div className="bracket-col" key={round}>
+                    <h3 className="bracket-round display">{label}</h3>
+                    <div className="bracket-col-ties">
+                      {bracket
+                        .filter((t) => t.region === region && t.round === round)
+                        .sort((a, b) => a.slot - b.slot)
+                        .map(tieCard)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+          const final = bracket.find((t) => t.round === "final");
+          return (
+            <>
+              <section className="section" id="bagan-acl-two">
+                <div className="section-head">
+                  <h2 className="section-title display">Bagan ACL Two</h2>
+                  <div className="section-note">Babak gugur 2026/2027</div>
+                </div>
+                <p className="score-hint">
+                  Persib menghadapi BG Pathum United pada 11 dan 18 Februari 2027.
+                  Skor tiap leg dan pemenang terisi di kolomnya begitu laga selesai.
+                </p>
+              </section>
+              {regionBlock("timur", "Wilayah Timur")}
+              {regionBlock("barat", "Wilayah Barat")}
+              {final ? (
+                <section className="section" id="bagan-final">
+                  <div className="section-head">
+                    <h2 className="section-title display">Final</h2>
+                    <div className="section-note">Satu laga · tuan rumah Wilayah Timur</div>
+                  </div>
+                  <div className="bracket-final-wrap">{tieCard(final)}</div>
+                </section>
+              ) : null}
+            </>
+          );
+        })() : null}
       </main>
 
       <footer className="site-footer">

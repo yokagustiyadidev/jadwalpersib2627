@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, getData, updateMatch, updateStanding, updateStat } from "../../../lib/db.js";
+import { addMatch, getData, updateBracket, updateMatch, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -167,6 +167,24 @@ export async function POST(request) {
       }
       if ("updated_at" in body) fields.updated_at = body.updated_at || null;
       return NextResponse.json({ ok: true, stat: await updateStat(String(body.slug), fields) });
+    }
+
+    if (body.action === "updateBracket") {
+      if (!body.id) return NextResponse.json({ error: "id wajib diisi." }, { status: 400 });
+      const fields = {};
+      for (const key of ["leg1_team1", "leg1_team2", "leg2_team1", "leg2_team2"]) {
+        if (key in body) {
+          const value = intOrNull(body[key]);
+          if (value === undefined) return NextResponse.json({ error: `${key} tidak valid.` }, { status: 400 });
+          fields[key] = value;
+        }
+      }
+      for (const key of ["team1", "logo1", "team2", "logo2", "winner", "note"]) {
+        if (key in body) fields[key] = body[key] === "" ? null : String(body[key]);
+      }
+      const tie = await updateBracket(body.id, fields);
+      if (!tie) return NextResponse.json({ error: "Pasangan bagan tidak ditemukan." }, { status: 404 });
+      return NextResponse.json({ ok: true, tie });
     }
 
     return NextResponse.json({ error: "action tidak dikenal." }, { status: 400 });
