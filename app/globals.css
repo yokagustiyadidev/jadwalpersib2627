@@ -718,18 +718,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
 .stat-list { display: flex; flex-direction: column; gap: 10px; }
 .stat-row { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px 16px 10px 12px; }
 .stat-rank { font-size: 22px; width: 30px; text-align: center; color: #ffd23f; }
-.stat-photo { width: 54px; height: 54px; object-fit: cover; border-radius: 50%; background: #123; }
+.stat-photo { width: 54px; height: 54px; object-fit: cover; object-position: 50% 18%; border-radius: 50%; background: #123; }
 .stat-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .stat-name small { opacity: .75; }
 .stat-value { font-size: 30px; text-align: right; display: flex; flex-direction: column; line-height: 1; }
 .stat-value small { font-size: 11px; font-family: inherit; opacity: .75; margin-top: 4px; }
-.squad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-.squad-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px; text-align: left; }
-.squad-photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: #123; }
-.squad-name { font-weight: 700; margin-top: 10px; display: flex; gap: 8px; align-items: baseline; }
-.squad-number { color: #ffd23f; font-size: 20px; }
-.squad-pos { opacity: .78; font-size: 13px; margin-top: 2px; }
-@media (max-width: 520px) { .squad-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); } .stat-photo { width: 46px; height: 46px; } }
+.squad-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.squad-row { display: flex; align-items: center; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--line); min-width: 0; }
+.squad-photo { width: 64px; height: 80px; flex: none; object-fit: cover; object-position: 50% 18%; border-radius: 6px; background: var(--navy-800); }
+.squad-info { flex: 1; min-width: 0; }
+.squad-name { font-size: 17px; font-weight: 650; line-height: 1.25; color: #fff; }
+.squad-pos { margin-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.squad-number { flex: none; min-width: 52px; text-align: right; color: #ffd23f; font-size: 34px; font-weight: 600; line-height: 1; }
+@media (max-width: 720px) { .squad-list { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .stat-photo { width: 46px; height: 46px; } .squad-photo { width: 56px; height: 70px; } .squad-name { font-size: 16px; } .squad-number { font-size: 30px; min-width: 44px; } }
 .calendar-btn { display: inline-block; border: 1px solid var(--blue-bright, #4da3ff); color: #cfe6ff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; text-decoration: none; }
 .calendar-btn:hover { background: var(--blue, #1c6dd9); color: #fff; }
 .calendar-btn-big { padding: 8px 18px; font-size: 14px; margin-top: 10px; }

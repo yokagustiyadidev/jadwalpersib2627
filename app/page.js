@@ -414,7 +414,7 @@ export default async function HomePage({ searchParams }) {
           const row = (t, i, value, label) => (
             <div key={t.slug} className="stat-row">
               <span className="stat-rank display">{i + 1}</span>
-              <img src={`/foto/${t.slug}?v=2`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
+              <img src={`/foto/${t.slug}?v=3`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
               <span className="stat-name">
                 <strong>{t.person?.name || t.slug}</strong>
                 <small>{t.person?.position || ""}{t.person?.number ? ` · No. ${t.person.number}` : ""}</small>
@@ -453,22 +453,29 @@ export default async function HomePage({ searchParams }) {
 
         {tab === "skuad" ? (() => {
           const groups = [["staf", "Staf Pelatih"], ["kiper", "Penjaga Gawang"], ["bek", "Pemain Belakang"], ["tengah", "Pemain Tengah"], ["depan", "Penyerang"]];
-          return groups.map(([role, title]) => (
-            <section className="section" key={role} id={`skuad-${role}`}>
+          return groups.map(([role, title]) => {
+            const members = (data.people || []).filter((p) => p.role === role);
+            return (
+            <section className="section squad-section" key={role} id={`skuad-${role}`}>
               <div className="section-head">
                 <h2 className="section-title display">{title}</h2>
+                <div className="section-note">{members.length} orang</div>
               </div>
-              <div className="squad-grid">
-                {(data.people || []).filter((p) => p.role === role).map((p) => (
-                  <div key={p.slug} className="squad-card">
-                    <img src={`/foto/${p.slug}?v=2`} alt={p.name} className="squad-photo" loading="lazy" />
-                    <div className="squad-name">{p.number ? <span className="squad-number display">{p.number}</span> : null}{p.name}</div>
-                    <div className="squad-pos">{p.position}</div>
+              <div className="squad-list">
+                {members.map((p) => (
+                  <div key={p.slug} className="squad-row">
+                    <img src={`/foto/${p.slug}?v=3`} alt={p.name} className="squad-photo" loading="lazy" />
+                    <div className="squad-info">
+                      <div className="squad-name">{p.name}</div>
+                      <div className="squad-pos">{p.position}</div>
+                    </div>
+                    {p.number ? <div className="squad-number display">{p.number}</div> : null}
                   </div>
                 ))}
               </div>
             </section>
-          ));
+            );
+          });
         })() : null}
 
         {tab === "bagan" ? (
