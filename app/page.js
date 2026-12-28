@@ -414,7 +414,7 @@ export default async function HomePage({ searchParams }) {
           const row = (t, i, value, label) => (
             <div key={t.slug} className="stat-row">
               <span className="stat-rank display">{i + 1}</span>
-              <img src={`/foto/${t.slug}?v=3`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
+              <img src={`/foto/${t.slug}?v=4`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
               <span className="stat-name">
                 <strong>{t.person?.name || t.slug}</strong>
                 <small>{t.person?.position || ""}{t.person?.number ? ` · No. ${t.person.number}` : ""}</small>
@@ -464,7 +464,7 @@ export default async function HomePage({ searchParams }) {
               <div className="squad-list">
                 {members.map((p) => (
                   <div key={p.slug} className="squad-row">
-                    <img src={`/foto/${p.slug}?v=3`} alt={p.name} className="squad-photo" loading="lazy" />
+                    <img src={`/foto/${p.slug}?v=4`} alt={p.name} className="squad-photo" loading="lazy" />
                     <div className="squad-info">
                       <div className="squad-name">{p.name}</div>
                       <div className="squad-pos">{p.position}</div>
