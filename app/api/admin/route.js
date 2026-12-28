@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, deleteFeedback, getData, updateBracket, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
+import { addMatch, deleteFeedback, getData, listFeedback, restoreFeedback, updateBracket, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -205,6 +205,16 @@ export async function POST(request) {
 
     if (body.action === "deleteFeedback") {
       const row = await deleteFeedback(body.id);
+      if (!row) return NextResponse.json({ error: "Komentar tidak ditemukan." }, { status: 404 });
+      return NextResponse.json({ ok: true, feedback: row });
+    }
+
+    if (body.action === "listFeedback") {
+      return NextResponse.json({ ok: true, feedback: await listFeedback() });
+    }
+
+    if (body.action === "restoreFeedback") {
+      const row = await restoreFeedback(body.id);
       if (!row) return NextResponse.json({ error: "Komentar tidak ditemukan." }, { status: 404 });
       return NextResponse.json({ ok: true, feedback: row });
     }
