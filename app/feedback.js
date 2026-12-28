@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Saran, komentar, rating aplikasi, dan dukungan donasi.
 // Data tersimpan di database lewat /api/feedback.
+// Komentar dan rating realtime tanpa refresh halaman lewat
+// Server-Sent Events (/api/feedback/stream): server mendorong data
+// baru begitu ada komentar/rating masuk. Polling 20 detik hanya
+// cadangan bila stream tertahan proksi, plus muat ulang saat tab
+// kembali fokus/terlihat.
+const POLL_MS = 20000;
 
 const DONASI_NOMOR = "085862194431";
 const DONASI_NAMA = "yokameonk";
@@ -57,14 +63,59 @@ export default function FeedbackSection() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState("");
+  const signatureRef = useRef("");
+  const loadingRef = useRef(false);
 
   async function load() {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
     try {
       const res = await fetch("/api/feedback", { cache: "no-store" });
-      if (res.ok) setData(await res.json());
-    } catch {}
+      if (res.ok) {
+        const next = await res.json();
+        const signature = JSON.stringify(next);
+        if (signature !== signatureRef.current) {
+          signatureRef.current = signature;
+          setData(next);
+        }
+      }
+    } catch {
+    } finally {
+      loadingRef.current = false;
+    }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    let source = null;
+    try {
+      source = new EventSource("/api/feedback/stream");
+      source.onmessage = (event) => {
+        try {
+          const next = JSON.parse(event.data);
+          const signature = JSON.stringify(next);
+          if (signature !== signatureRef.current) {
+            signatureRef.current = signature;
+            setData(next);
+          }
+        } catch {}
+      };
+    } catch {}
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") load();
+    }, POLL_MS);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      if (source) source.close();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function submit(event) {
     event.preventDefault();
