@@ -1029,3 +1029,8 @@ button.fb-star { cursor: pointer; }
 @media (max-width: 760px) {
   .search-box { margin-top: 16px; }
 }
+
+/* Slogan header mobile: tidak mepet, tidak kepotong */
+@media (max-width: 760px) {
+  .header-sub { letter-spacing: .06em; font-size: 11px; padding-right: 8px; }
+}
