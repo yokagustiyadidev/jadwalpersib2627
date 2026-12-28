@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 
 const DONASI_NOMOR = "0858621944431";
 const DONASI_NAMA = "yokameonk";
+const SEABANK_NOMOR = "901846753821";
+const SEABANK_NAMA = "Yoka Gustiyadi";
 
 function deviceId() {
   try {
@@ -54,7 +56,7 @@ export default function FeedbackSection() {
   const [comment, setComment] = useState("");
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("");
 
   async function load() {
     try {
@@ -87,11 +89,11 @@ export default function FeedbackSection() {
     }
   }
 
-  async function copyNomor() {
+  async function copyNomor(nomor, label) {
     try {
-      await navigator.clipboard.writeText(DONASI_NOMOR);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      await navigator.clipboard.writeText(nomor);
+      setCopied(label);
+      setTimeout(() => setCopied(""), 2500);
     } catch {}
   }
 
@@ -166,12 +168,17 @@ export default function FeedbackSection() {
             <p>
               Aplikasi ini gratis dan datanya diperbarui terus. Kalau berkenan
               mendukung biaya server dan pengembangan, donasi seikhlasnya lewat
-              ShopeePay:
+              ShopeePay atau SeaBank:
             </p>
             <p className="fb-donasi-nomor">{DONASI_NOMOR}</p>
-            <p className="fb-donasi-nama">atas nama {DONASI_NAMA}</p>
-            <button className="fb-submit" type="button" onClick={copyNomor}>
-              {copied ? "Nomor tersalin ✓" : "Salin Nomor ShopeePay"}
+            <p className="fb-donasi-nama">ShopeePay atas nama {DONASI_NAMA}</p>
+            <button className="fb-submit" type="button" onClick={() => copyNomor(DONASI_NOMOR, "shopeepay")}>
+              {copied === "shopeepay" ? "Nomor tersalin ✓" : "Salin Nomor ShopeePay"}
+            </button>
+            <p className="fb-donasi-nomor" style={{ marginTop: 16 }}>{SEABANK_NOMOR}</p>
+            <p className="fb-donasi-nama">SeaBank atas nama {SEABANK_NAMA}</p>
+            <button className="fb-submit" type="button" onClick={() => copyNomor(SEABANK_NOMOR, "seabank")}>
+              {copied === "seabank" ? "Nomor tersalin ✓" : "Salin Nomor SeaBank"}
             </button>
           </div>
           <div className="fb-card">
