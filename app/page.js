@@ -109,6 +109,22 @@ function MatchCard({ match, isNext }) {
   );
 }
 
+const SHORT_TEAM = {
+  "Persib Bandung": "Persib",
+  "Persija Jakarta": "Persija",
+  "Persita Tangerang": "Persita",
+  "Bhayangkara FC": "Bhayangkara",
+  "Isenmulang Kalteng FC": "Isenmulang",
+  "PSIM Yogyakarta": "PSIM",
+  "Persijap Jepara": "Persijap",
+  "Persebaya Surabaya": "Persebaya",
+  "Garudayaksa FC": "Garudayaksa",
+  "Johor Darul Ta'zim": "Johor DT",
+  "Lion City Sailors": "Lion City",
+  "Cong An Ha Noi": "Cong An",
+  "PKR Svay Rieng": "Svay Rieng",
+};
+
 function StandingsTable({ rows, footnote }) {
   return (
     <>
@@ -139,7 +155,8 @@ function StandingsTable({ rows, footnote }) {
                   <td className="team-col">
                     <span className="team-cell">
                       <Logo name={row.logo} alt="" />
-                      {row.team}
+                      <span className="team-full">{row.team}</span>
+                      <span className="team-short">{SHORT_TEAM[row.team] || row.team}</span>
                     </span>
                   </td>
                   <td>{row.played}</td>

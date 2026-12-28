@@ -360,6 +360,7 @@ table.standings tr.persib-row td { border-top-color: var(--blue); }
 .pos-top { background: var(--blue); color: #fff; }
 .team-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
 .team-cell img { width: 26px; height: 26px; object-fit: contain; flex: none; }
+.team-short { display: none; }
 .points-cell { font-weight: 700; color: #fff; font-size: 15px; }
 .table-footnote { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
@@ -536,12 +537,36 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
   .section-note { text-align: left; }
 }
 
-/* Tabel klasemen mobile: sembunyikan GM/GK agar Poin terbaca tanpa geser */
+/* Tabel klasemen mobile: semua kolom muat selebar layar, tanpa geser kanan */
 @media (max-width: 640px) {
-  table.standings { min-width: 0; font-size: 13px; }
+  .table-wrap { overflow-x: hidden; }
+  table.standings { min-width: 0; width: 100%; table-layout: fixed; font-size: 12px; }
+  table.standings th { font-size: 10px; padding: 8px 1px; letter-spacing: 0.02em; }
+  table.standings td { padding: 7px 1px; }
+  table.standings th:nth-child(1), table.standings td:nth-child(1) { width: 28px; }
+  table.standings th:nth-child(3), table.standings td:nth-child(3) { width: 32px; }
+  table.standings th:nth-child(4), table.standings td:nth-child(4),
+  table.standings th:nth-child(5), table.standings td:nth-child(5),
+  table.standings th:nth-child(6), table.standings td:nth-child(6) { width: 21px; }
   table.standings th:nth-child(7), table.standings td:nth-child(7),
-  table.standings th:nth-child(8), table.standings td:nth-child(8) { display: none; }
-  table.standings td, table.standings th { padding: 8px 5px; }
-  .team-cell { gap: 7px; }
-  .team-cell img { width: 22px; height: 22px; }
+  table.standings th:nth-child(8), table.standings td:nth-child(8) { width: 27px; }
+  table.standings th:nth-child(9), table.standings td:nth-child(9) { width: 30px; }
+  table.standings th:nth-child(10), table.standings td:nth-child(10) { width: 34px; }
+  .pos { width: 21px; height: 21px; font-size: 11px; }
+  .team-cell { gap: 5px; min-width: 0; }
+  .team-cell img { width: 18px; height: 18px; }
+  .team-full { display: none; }
+  .team-short {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .points-cell { font-size: 13px; }
+  /* Navigasi dan chip muat selebar layar HP */
+  .main-nav { gap: 0; }
+  .main-nav a { font-size: 13px; padding: 9px 10px; }
+  .filter-chip { font-size: 13px; padding: 6px 13px; }
+  .header-title { font-size: 27px; }
 }
