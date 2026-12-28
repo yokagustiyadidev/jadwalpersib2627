@@ -201,7 +201,7 @@ export default async function HomePage({ searchParams }) {
   const visible = (list) =>
     filter === "semua" ? list : list.filter((m) => m.competition === filter);
   // Satu daftar kronologis: kartu yang sama menampilkan jam sebelum
-  // laga dan skor besar di tengah setelah laga selesai diisi.
+  // laga dan skor setelah nama klub begitu laga selesai diisi.
   const tabMatches = data.matches.filter((m) =>
     tab === "hasil" ? m.status === "finished" : m.status !== "finished",
   );
@@ -320,8 +320,8 @@ export default async function HomePage({ searchParams }) {
 
           <p className="score-hint">
             {tab === "hasil"
-              ? "Semua laga yang sudah dimainkan, skor besar di tengah kartu. Laga berikutnya ada di tab Jadwal."
-              : "Jam kickoff di tengah kartu; begitu laga selesai, kartu yang sama menampilkan skor besar di tengah dan pindah ke tab Hasil."}
+              ? "Semua laga yang sudah dimainkan, skor tampil setelah nama klub. Laga berikutnya ada di tab Jadwal."
+              : "Jam kickoff tampil setelah nama klub; begitu laga selesai, kartu yang sama menampilkan skor dan pindah ke tab Hasil."}
           </p>
           {allVisible.length ? (
             <div className="match-list">
