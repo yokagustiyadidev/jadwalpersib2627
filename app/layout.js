@@ -2,7 +2,7 @@ import "./globals.css";
 import PwaRegister from "./pwa.js";
 
 export const metadata = {
-  title: "JADWALSIB! — Jadwal Persib 2026/2027",
+  title: "JADWALSIB!",
   description:
     "Jadwal, hasil, dan klasemen Persib Bandung musim 2026/2027 di Super League, ACL Two, dan Shopee Cup.",
   manifest: "/manifest.webmanifest",
