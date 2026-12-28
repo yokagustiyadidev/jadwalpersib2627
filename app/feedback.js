@@ -1,0 +1,200 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// Saran, komentar, rating aplikasi, dan dukungan donasi.
+// Data tersimpan di database lewat /api/feedback.
+
+const DONASI_NOMOR = "0858621944431";
+const DONASI_NAMA = "yokameonk";
+
+function deviceId() {
+  try {
+    let id = localStorage.getItem("jadwalsib-device");
+    if (!id) {
+      id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("jadwalsib-device", id);
+    }
+    return id;
+  } catch {
+    return "";
+  }
+}
+
+function Stars({ value, onPick, size }) {
+  return (
+    <span className="fb-stars" role={onPick ? "radiogroup" : undefined} aria-label={`Rating ${value} dari 5`}>
+      {[1, 2, 3, 4, 5].map((n) =>
+        onPick ? (
+          <button
+            key={n}
+            type="button"
+            className={`fb-star${n <= value ? " on" : ""}`}
+            style={size ? { fontSize: size } : undefined}
+            onClick={() => onPick(n)}
+            aria-label={`${n} bintang`}
+          >
+            ★
+          </button>
+        ) : (
+          <span key={n} className={`fb-star${n <= value ? " on" : ""}`} style={size ? { fontSize: size } : undefined}>
+            ★
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+export default function FeedbackSection() {
+  const [data, setData] = useState(null);
+  const [kind, setKind] = useState("komentar");
+  const [name, setName] = useState("");
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  async function load() {
+    try {
+      const res = await fetch("/api/feedback", { cache: "no-store" });
+      if (res.ok) setData(await res.json());
+    } catch {}
+  }
+  useEffect(() => { load(); }, []);
+
+  async function submit(event) {
+    event.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setStatus("");
+    try {
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, name, rating, comment, device_id: deviceId(), website: "" }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "Gagal mengirim.");
+      setStatus("Terima kasih! Saran dan rating kamu sudah tersimpan.");
+      setComment("");
+      await load();
+    } catch (error) {
+      setStatus(String(error.message || error));
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function copyNomor() {
+    try {
+      await navigator.clipboard.writeText(DONASI_NOMOR);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {}
+  }
+
+  const average = data?.average ? Number(data.average) : 0;
+  const count = data?.count || 0;
+
+  return (
+    <section className="section fb-section" id="saran-dukung">
+      <div className="section-head">
+        <h2 className="section-title display">Saran, Komentar &amp; Rating</h2>
+        <div className="section-note">
+          {count ? `${average.toFixed(1)} dari 5 · ${count} penilaian` : "Jadilah yang pertama menilai"}
+        </div>
+      </div>
+      {count ? (
+        <p className="fb-average">
+          <Stars value={Math.round(average)} size={22} />
+          <strong>{average.toFixed(1)}</strong>
+          <span>rata-rata rating aplikasi dari {count} pengguna</span>
+        </p>
+      ) : null}
+      <div className="fb-grid">
+        <form className="fb-card" onSubmit={submit}>
+          <div className="fb-kind" role="tablist" aria-label="Jenis masukan">
+            {[["komentar", "Komentar"], ["saran", "Saran & Masukan"]].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                className={kind === value ? "active" : ""}
+                onClick={() => setKind(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="fb-label">
+            Rating aplikasi
+            <Stars value={rating} onPick={setRating} size={30} />
+          </label>
+          <label className="fb-label">
+            Nama
+            <input
+              className="fb-input"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={40}
+              placeholder="Nama kamu (boleh nama panggilan)"
+              required
+            />
+          </label>
+          <label className="fb-label">
+            {kind === "saran" ? "Saran dan masukan" : "Komentar"}
+            <textarea
+              className="fb-input fb-textarea"
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              maxLength={500}
+              rows={4}
+              placeholder={kind === "saran" ? "Fitur apa yang perlu ditambah atau diperbaiki?" : "Bagaimana pengalamanmu memakai JADWALSIB!?"}
+              required
+            />
+          </label>
+          <button className="fb-submit" type="submit" disabled={sending}>
+            {sending ? "Mengirim…" : "Kirim"}
+          </button>
+          {status ? <p className="fb-status">{status}</p> : null}
+        </form>
+
+        <div className="fb-side">
+          <div className="fb-card fb-donasi">
+            <h3 className="display">Dukung JADWALSIB!</h3>
+            <p>
+              Aplikasi ini gratis dan datanya diperbarui terus. Kalau berkenan
+              mendukung biaya server dan pengembangan, donasi seikhlasnya lewat
+              ShopeePay:
+            </p>
+            <p className="fb-donasi-nomor">{DONASI_NOMOR}</p>
+            <p className="fb-donasi-nama">atas nama {DONASI_NAMA}</p>
+            <button className="fb-submit" type="button" onClick={copyNomor}>
+              {copied ? "Nomor tersalin ✓" : "Salin Nomor ShopeePay"}
+            </button>
+          </div>
+          <div className="fb-card">
+            <h3 className="display">Komentar Pengguna</h3>
+            {data?.comments?.length ? (
+              <ul className="fb-list">
+                {data.comments.map((c) => (
+                  <li key={c.id}>
+                    <div className="fb-comment-head">
+                      <strong>{c.name}</strong>
+                      <Stars value={c.rating} size={14} />
+                      <span className="fb-badge">{c.kind === "saran" ? "Saran" : "Komentar"}</span>
+                    </div>
+                    <p>{c.comment}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="fb-empty">Belum ada komentar. Tulis yang pertama di samping.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -985,3 +985,41 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
   .squad-photo { width: 60px; height: 60px; }
   .squad-side { display: none; }
 }
+
+/* ---------- Saran, komentar, rating, donasi ---------- */
+.main-nav a.nav-support { color: #ffd23f; }
+.fb-average { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 0 0 14px; flex-wrap: wrap; }
+.fb-average strong { color: #fff; font-size: 20px; }
+.fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.fb-card { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.fb-side { display: grid; gap: 16px; }
+.fb-card h3 { margin: 0 0 10px; color: #fff; font-size: 19px; }
+.fb-kind { display: flex; gap: 8px; margin-bottom: 14px; }
+.fb-kind button { flex: 1; padding: 9px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.fb-kind button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.fb-label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.fb-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--navy-800); color: #fff; font: inherit; }
+.fb-input:focus { outline: 2px solid var(--blue-bright); outline-offset: 1px; }
+.fb-textarea { resize: vertical; min-height: 96px; }
+.fb-stars { display: inline-flex; gap: 2px; }
+.fb-star { background: none; border: none; padding: 0 1px; color: #33507a; font-size: 18px; line-height: 1; }
+button.fb-star { cursor: pointer; }
+.fb-star.on { color: #ffd23f; }
+.fb-submit { width: 100%; padding: 12px; border: none; border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.fb-submit:hover { background: #2a7de0; }
+.fb-submit:disabled { opacity: 0.6; cursor: wait; }
+.fb-status { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.fb-donasi p { color: var(--muted); margin: 0 0 10px; }
+.fb-donasi-nomor { color: #fff !important; font-size: 26px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 2px !important; }
+.fb-donasi-nama { margin-bottom: 14px !important; }
+.fb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-height: 420px; overflow-y: auto; }
+.fb-list li { border-top: 1px solid var(--line); padding-top: 12px; }
+.fb-list li:first-child { border-top: none; padding-top: 0; }
+.fb-comment-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fb-comment-head strong { color: #fff; }
+.fb-badge { font-size: 11px; font-weight: 700; color: var(--blue-bright); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.fb-list p { color: var(--muted); margin: 6px 0 0; overflow-wrap: anywhere; }
+.fb-empty { color: var(--muted); margin: 0; }
+@media (max-width: 760px) {
+  .fb-grid { grid-template-columns: 1fr; }
+}

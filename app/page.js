@@ -3,6 +3,7 @@ import { COMPETITIONS } from "../lib/seed.js";
 import Countdown from "./countdown.js";
 import SearchMatches from "./search.js";
 import PersibCharts from "./charts.js";
+import FeedbackSection from "./feedback.js";
 
 export const dynamic = "force-dynamic";
 
@@ -199,9 +200,11 @@ export default async function HomePage({ searchParams }) {
   const filter = ["super-league", "acl-two", "shopee-cup"].includes(params?.ajang)
     ? params.ajang
     : "semua";
-  const tab = ["jadwal", "hasil", "klasemen", "statistik", "performa", "skuad", "bagan"].includes(params?.tab)
+  const tab = ["jadwal", "hasil", "klasemen", "statistik", "skuad", "bagan"].includes(params?.tab)
     ? params.tab
-    : "jadwal";
+    : params?.tab === "performa"
+      ? "statistik"
+      : "jadwal";
 
   let data;
   try {
@@ -289,9 +292,9 @@ export default async function HomePage({ searchParams }) {
           <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hasil</a>
           <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Klasemen</a>
           <a href="/?tab=statistik" className={tab === "statistik" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Statistik</a>
-          <a href="/?tab=performa" className={tab === "performa" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 15l4-5 3 3 5-7"/></svg>Performa</a>
           <a href="/?tab=skuad" className={tab === "skuad" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Skuad</a>
           <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Bagan ACL Two</a>
+          <a href="#saran-dukung" className="nav-support">Saran &amp; Dukung</a>
         </nav>
       </header>
 
@@ -453,7 +456,7 @@ export default async function HomePage({ searchParams }) {
           );
         })() : null}
 
-        {tab === "performa" ? (() => {
+        {tab === "statistik" ? (() => {
           const perf = [...(data.performa || [])].sort((a, b) => a.week - b.week);
           const known = perf.filter((p) => p.position != null);
           const last = known[known.length - 1];
@@ -595,6 +598,7 @@ export default async function HomePage({ searchParams }) {
             </>
           );
         })() : null}
+        <FeedbackSection />
       </main>
 
       <footer className="site-footer">
