@@ -205,6 +205,7 @@ export default async function HomePage({ searchParams }) {
     : params?.tab === "performa"
       ? "statistik"
       : "jadwal";
+  const sub = params?.sub === "performa" ? "performa" : "gol";
 
   let data;
   try {
@@ -411,7 +412,14 @@ export default async function HomePage({ searchParams }) {
         </>
         ) : null}
 
-        {tab === "statistik" ? (() => {
+        {tab === "statistik" ? (
+          <div className="filter-row" role="tablist" aria-label="Statistik">
+            <a href="/?tab=statistik&sub=gol" className={`filter-chip${sub === "gol" ? " active" : ""}`}>Gol &amp; Assist</a>
+            <a href="/?tab=statistik&sub=performa" className={`filter-chip${sub === "performa" ? " active" : ""}`}>Performa Tim</a>
+          </div>
+        ) : null}
+
+        {tab === "statistik" && sub === "gol" ? (() => {
           const bySlug = Object.fromEntries((data.people || []).map((p) => [p.slug, p]));
           const stats = (data.stats || []).map((t) => ({ ...t, person: bySlug[t.slug], total: t.goals_league + t.goals_acl + t.goals_shopee }));
           const scorers = stats.filter((t) => t.total > 0).sort((a, b) => b.total - a.total || b.goals_league - a.goals_league);
@@ -456,7 +464,7 @@ export default async function HomePage({ searchParams }) {
           );
         })() : null}
 
-        {tab === "statistik" ? (() => {
+        {tab === "statistik" && sub === "performa" ? (() => {
           const perf = [...(data.performa || [])].sort((a, b) => a.week - b.week);
           const known = perf.filter((p) => p.position != null);
           const last = known[known.length - 1];
