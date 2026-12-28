@@ -285,12 +285,12 @@ export default async function HomePage({ searchParams }) {
           ) : null}
         </div>
         <nav className="main-nav" aria-label="Navigasi utama">
-          <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}>Jadwal</a>
-          <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}>Hasil</a>
-          <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}>Klasemen</a>
-          <a href="/?tab=statistik" className={tab === "statistik" ? "active" : ""}>Statistik</a>
-          <a href="/?tab=skuad" className={tab === "skuad" ? "active" : ""}>Skuad</a>
-          <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}>Bagan ACL Two</a>
+          <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Jadwal</a>
+          <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hasil</a>
+          <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Klasemen</a>
+          <a href="/?tab=statistik" className={tab === "statistik" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Statistik</a>
+          <a href="/?tab=skuad" className={tab === "skuad" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Skuad</a>
+          <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Bagan ACL Two</a>
         </nav>
       </header>
 
@@ -300,7 +300,8 @@ export default async function HomePage({ searchParams }) {
           <section className="section" id="laga-berikutnya">
             <div className="next-match">
               <p className="next-match-label">
-                Laga Berikutnya · {COMPETITIONS[nextMatch.competition]} · {nextMatch.home_away}
+                <span className="next-pill">★ Laga Berikutnya</span>
+                <span className="next-comp">{COMPETITIONS[nextMatch.competition]} · {nextMatch.home_away}</span>
               </p>
               <div className="next-match-teams">
                 <div className="next-team">
@@ -324,13 +325,13 @@ export default async function HomePage({ searchParams }) {
                 </div>
               </div>
               <div className="next-match-info">
-                <strong>{formatDate(nextMatch.match_date)}</strong>
-                {nextMatch.kickoff ? <> · Pukul {nextMatch.kickoff} WIB</> : null}
-                {nextMatch.venue ? <> · {nextMatch.venue}</> : null}
-                {nextMatch.note ? <> · {nextMatch.note}</> : null}
+                <span>{formatDate(nextMatch.match_date)}</span>
+                {nextMatch.kickoff ? <span>Pukul {nextMatch.kickoff} WIB</span> : null}
+                {nextMatch.venue ? <span>{nextMatch.venue}</span> : null}
+                {nextMatch.note ? <span>{nextMatch.note}</span> : null}
               </div>
               {kickoffTarget(nextMatch) ? <Countdown target={kickoffTarget(nextMatch)} /> : null}
-              <p><a className="calendar-btn calendar-btn-big" href={`/kalender?id=${nextMatch.id}`}>+ Tambah ke Kalender</a></p>
+              <p><a className="calendar-btn calendar-btn-big" href={`/kalender?id=${nextMatch.id}`}>Tambah ke Kalender <span aria-hidden="true">›</span></a></p>
             </div>
           </section>
         ) : null}

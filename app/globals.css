@@ -790,3 +790,107 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
 .chart-title { margin: 0 0 12px; font-size: 19px; color: #fff; }
 .chart-wrap { position: relative; height: 260px; }
 @media (max-width: 640px) { .chart-wrap { height: 220px; } }
+
+/* ---------- Referensi desain yoka 28 Des: header + laga berikutnya ---------- */
+.site-header {
+  position: relative; overflow: hidden;
+  background:
+    linear-gradient(115deg, transparent 0 62%, rgba(28,109,217,.28) 62% 64%, transparent 64% 70%, rgba(28,109,217,.16) 70% 76%, transparent 76%),
+    linear-gradient(115deg, rgba(28,109,217,.35) 0 3%, transparent 3% 6%, rgba(28,109,217,.18) 6% 9%, transparent 9%),
+    radial-gradient(900px 300px at 85% -60px, rgba(28,109,217,.35), transparent 60%),
+    var(--navy-900);
+  border-bottom: 1px solid #1e3a5f;
+}
+.header-inner { max-width: 1240px; padding: 26px 28px 0; gap: 22px; }
+.header-crest { width: 64px; height: 72px; }
+.header-inner > div:nth-child(2) { border-left: 1px solid #2a4a73; padding-left: 22px; }
+.header-title { font-size: clamp(34px, 5vw, 52px); }
+.header-title .accent { color: #1c7dff; }
+.header-sub { letter-spacing: .42em; font-size: 13px; }
+.header-meta {
+  border-left: 1px solid #2a4a73; padding-left: 22px;
+  text-align: left; font-size: 14px; color: #b9cfe6;
+}
+.header-meta strong { font-size: 19px; }
+.main-nav {
+  max-width: 1240px; justify-content: center; gap: 12px;
+  padding: 22px 28px 26px; margin-top: 0; flex-wrap: wrap; overflow: visible;
+}
+.main-nav a {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: inherit; font-style: normal; text-transform: none;
+  letter-spacing: 0; font-size: 15px; font-weight: 600;
+  padding: 11px 22px; border: 1px solid #2a4a73; border-radius: 999px;
+  background: rgba(10,37,71,.65); color: #eaf2fb;
+}
+.main-nav a.active { background: #0b6bff; border-color: #0b6bff; color: #fff; }
+.nav-icon { width: 19px; height: 19px; flex: none; }
+.container { max-width: 1240px; padding: 30px 28px 56px; }
+.search-box { margin: 0 0 26px; }
+.search-label {
+  font-size: 21px; font-weight: 700; color: #fff; margin-bottom: 14px;
+  border-left: 4px solid #0b6bff; padding-left: 12px; line-height: 1.2;
+}
+.search-input {
+  padding: 17px 24px; font-size: 16px; background: rgba(10,37,71,.55);
+  border-color: #2a4a73;
+}
+.next-match {
+  position: relative; overflow: hidden; text-align: left;
+  border: 1px solid #1c6dd9; border-radius: 18px;
+  padding: 30px 36px 34px;
+  background:
+    linear-gradient(115deg, transparent 0 78%, rgba(28,109,217,.30) 78% 80%, transparent 80% 86%, rgba(28,109,217,.18) 86% 92%, transparent 92%),
+    radial-gradient(700px 320px at 88% 0%, rgba(28,109,217,.32), transparent 62%),
+    linear-gradient(180deg, #0a2547, #071a33);
+}
+.next-match-label { display: flex; align-items: center; gap: 18px; margin: 0 0 30px; }
+.next-pill {
+  background: #0b6bff; color: #fff; font-weight: 700; font-size: 13px;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 8px 18px; border-radius: 999px;
+}
+.next-comp { letter-spacing: .14em; text-transform: uppercase; color: #c9dcf2; font-size: 15px; }
+.next-match-teams {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(14px, 4vw, 54px); flex-wrap: nowrap;
+}
+.next-team { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 28px); min-width: 0; }
+.next-team img { width: clamp(64px, 10vw, 116px); height: clamp(72px, 11vw, 128px); object-fit: contain; flex: none; }
+.next-team-name { font-size: clamp(24px, 4.4vw, 52px); line-height: 1.02; color: #fff; }
+.next-vs { font-size: clamp(34px, 5vw, 64px); color: #1c7dff; flex: none; }
+.next-match-info {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0;
+  margin-top: 34px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12);
+  color: #eaf2fb; font-size: 16px; text-align: center;
+}
+.next-match-info span { padding: 0 22px; }
+.next-match-info span + span { border-left: 1px solid #2a4a73; }
+.countdown { display: flex; justify-content: center; gap: 16px; margin-top: 28px; }
+.countdown-cell {
+  width: 96px; padding: 16px 0 13px; text-align: center;
+  border: 1px solid #2a4a73; border-radius: 14px; background: rgba(7,26,51,.72);
+}
+.countdown-num { font-size: 42px; line-height: 1; color: #fff; }
+.countdown-unit { margin-top: 7px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9db9d8; }
+.next-match .calendar-btn-big {
+  display: inline-block; margin-top: 26px; padding: 13px 26px;
+  border: 1px solid #1c7dff; border-radius: 999px; color: #fff;
+  text-decoration: none; font-weight: 600; background: rgba(7,26,51,.6);
+}
+@media (max-width: 760px) {
+  .header-inner { padding: 18px 16px 0; gap: 14px; flex-wrap: wrap; }
+  .header-crest { width: 48px; height: 54px; }
+  .header-inner > div:nth-child(2) { padding-left: 14px; }
+  .header-meta { border-left: none; padding-left: 0; margin-left: 0; width: 100%; }
+  .main-nav { padding: 16px 12px 20px; gap: 8px; }
+  .main-nav a { padding: 9px 15px; font-size: 14px; }
+  .container { padding: 22px 16px 44px; }
+  .next-match { padding: 22px 18px 26px; }
+  .next-match-teams { flex-direction: column; gap: 16px; }
+  .next-team { flex-direction: column; text-align: center; gap: 10px; }
+  .next-match-info span { padding: 0 10px; }
+  .countdown { gap: 9px; }
+  .countdown-cell { width: 70px; padding: 12px 0 10px; }
+  .countdown-num { font-size: 32px; }
+}
