@@ -658,3 +658,53 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
   .kickoff { font-size: 16px; }
   .score { font-size: 21px; }
 }
+
+/* ---------- Perbaikan 28 Des: laga berikutnya di tengah, strip kiri, label teks bersih ---------- */
+/* Kartu laga berikutnya saja yang terpusat; kartu daftar tetap rata kiri */
+.next-match-teams { justify-content: center; }
+.next-match-info { text-align: center; }
+.countdown { justify-content: center; }
+/* Judul seksi: hapus garis abu-abu panjang, strip tiga warna tetap di kiri */
+.section-head { border-bottom: none; }
+/* Label HOME/AWAY dan ajang: teks bersih tanpa kotak outline */
+.badge {
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.badge-home { color: #ffd60a; background: none; }
+.badge-away { color: #c9dcf2; background: none; }
+.badge-comp { color: var(--blue-bright); background: none; }
+.badge-comp::before { content: "·  "; color: var(--muted); letter-spacing: 0; }
+
+/* ---------- Teks utuh, tidak terpotong ---------- */
+.team-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; line-height: 1.15; }
+.team-side { min-width: 0; }
+.match-teams { min-width: 0; }
+.next-team-name { overflow-wrap: break-word; }
+.team-short { white-space: normal; overflow: visible; text-overflow: clip; }
+@media (max-width: 640px) {
+  .match-teams { font-size: 14px; }
+  .match-value { min-width: 54px; padding-left: 10px; }
+  .next-team-name { font-size: 16px; }
+  .next-team img { width: 46px; height: 46px; }
+  .header-title { font-size: 24px; }
+  table.standings { font-size: 11px; }
+}
+.next-match-teams { flex-wrap: wrap; }
+.next-team { min-width: 0; }
+@media (max-width: 640px) {
+  .next-match-teams { gap: 8px 12px; }
+  .next-team { gap: 8px; }
+  .countdown { flex-wrap: wrap; }
+  .countdown-cell { min-width: 54px; }
+}
+
+/* Garis tepi kiri kartu: biru HOME, kuning AWAY */
+.match-card.card-home { border-left: 4px solid var(--blue-bright); }
+.match-card.card-away { border-left: 4px solid #ffd60a; }
+.match-card.finished.card-home { border-left-color: var(--blue-bright); }
+.match-card.finished.card-away { border-left-color: #ffd60a; }

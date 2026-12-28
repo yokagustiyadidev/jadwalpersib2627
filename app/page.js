@@ -55,7 +55,7 @@ function MatchCard({ match, isNext }) {
 
   return (
     <article
-      className={`match-card${finished ? " finished" : ""}${isNext ? " is-next" : ""}`}
+      className={`match-card ${match.home_away === "HOME" ? "card-home" : "card-away"}${finished ? " finished" : ""}${isNext ? " is-next" : ""}`}
       id={isNext ? "laga-berikutnya-kartu" : undefined}
     >
       <div className="match-date">
@@ -415,7 +415,6 @@ export default async function HomePage({ searchParams }) {
           <span>
             Jadwal dan klasemen dapat berubah mengikuti pengumuman resmi penyelenggara.
           </span>
-          <a href="/admin">Panel Admin</a>
         </div>
       </footer>
     </>
