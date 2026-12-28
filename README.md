@@ -3,10 +3,12 @@
 Web jadwal, hasil, dan klasemen **Persib Bandung** musim 2026/2027 untuk tiga
 ajang: **Super League**, **ACL Two**, dan **Shopee Cup** (Grup B).
 
-- `/` — halaman publik: laga berikutnya + hitung mundur, filter ajang,
-  jadwal mendatang, hasil terakhir, klasemen Super League, dan klasemen
-  Grup B Shopee Cup. Label **HOME**/**AWAY** ditulis lengkap; logo Persib
-  tanpa bintang.
+- `/` — halaman publik dengan menu tab: **Jadwal** (laga berikutnya +
+  hitung mundur dan laga mendatang), **Hasil** (semua laga selesai
+  termasuk putaran pertama, skor besar di tengah kartu), dan
+  **Klasemen** (Super League + Grup B Shopee Cup, tampil hanya saat
+  menu Klasemen diklik). Filter ajang Super League/ACL Two/Shopee Cup.
+  Label **HOME**/**AWAY** ditulis lengkap; logo Persib tanpa bintang.
 - `/admin` — panel admin ber-PIN: isi/ubah skor laga, ubah status
   (mendatang/selesai), tambah laga, dan perbarui baris klasemen.
 - `/api/data` — data publik dalam JSON (jadwal, hasil, klasemen).

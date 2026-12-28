@@ -1,5 +1,6 @@
 import { getData } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
+import { BAGAN_ACL_TWO } from "../lib/bagan.js";
 import Countdown from "./countdown.js";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +43,7 @@ function Logo({ name, alt, className }) {
   return <img src={`/logo/${name}`} alt={alt} className={className} loading="lazy" />;
 }
 
-function MatchCard({ match }) {
+function MatchCard({ match, isNext }) {
   const finished = match.status === "finished";
   const tag = finished ? resultTag(match) : null;
   const homeTeam = match.home_away === "HOME" ? "Persib Bandung" : match.opponent;
@@ -53,18 +54,47 @@ function MatchCard({ match }) {
   const awayScore = match.home_away === "HOME" ? match.score_opponent : match.score_persib;
 
   return (
-    <article className={`match-card${finished ? " finished" : ""}`}>
+    <article
+      className={`match-card${finished ? " finished" : ""}${isNext ? " is-next" : ""}`}
+      id={isNext ? "laga-berikutnya-kartu" : undefined}
+    >
       <div className="match-date">
         <strong>{match.match_date ? formatDateShort(match.match_date) : "TBD"}</strong>
         {match.match_date ? DAYS[parseDate(match.match_date).getUTCDay()] : "Menunggu jadwal"}
+        {isNext ? <span className="next-flag">Berikutnya</span> : null}
       </div>
       <div className="match-main">
         <div className="match-teams">
-          <Logo name={homeLogo} alt={`Logo ${homeTeam}`} />
-          <span>{homeTeam}</span>
-          <span className="vs">vs</span>
-          <Logo name={awayLogo} alt={`Logo ${awayTeam}`} />
-          <span>{awayTeam}</span>
+          <span className="team-side team-home">
+            <Logo name={homeLogo} alt={`Logo ${homeTeam}`} />
+            <span className="team-name">{homeTeam}</span>
+          </span>
+          <span className="match-center">
+            {finished && homeScore !== null && awayScore !== null ? (
+              <>
+                <span className="score">
+                  {homeScore}
+                  <span className="sep">–</span>
+                  {awayScore}
+                </span>
+                {tag ? <span className={`result-tag ${tag[1]}`}>{tag[0]}</span> : null}
+              </>
+            ) : match.kickoff ? (
+              <>
+                <span className="kickoff">{match.kickoff}</span>
+                <span className="kickoff-unit">WIB</span>
+              </>
+            ) : (
+              <>
+                <span className="kickoff">TBD</span>
+                <span className="kickoff-unit">Belum ditentukan</span>
+              </>
+            )}
+          </span>
+          <span className="team-side team-away">
+            <Logo name={awayLogo} alt={`Logo ${awayTeam}`} />
+            <span className="team-name">{awayTeam}</span>
+          </span>
         </div>
         <div className="match-meta">
           <span className={`badge ${match.home_away === "HOME" ? "badge-home" : "badge-away"}`}>
@@ -74,28 +104,6 @@ function MatchCard({ match }) {
           {match.venue ? <span>{match.venue}</span> : null}
           {match.note ? <span>{match.note}</span> : null}
         </div>
-      </div>
-      <div className="match-result">
-        {finished && homeScore !== null && awayScore !== null ? (
-          <>
-            <div className="score">
-              {homeScore}
-              <span className="sep">–</span>
-              {awayScore}
-            </div>
-            {tag ? <div className={`result-tag ${tag[1]}`}>{tag[0]}</div> : null}
-          </>
-        ) : match.kickoff ? (
-          <div className="kickoff">
-            {match.kickoff}
-            <small>WIB</small>
-          </div>
-        ) : (
-          <div className="kickoff">
-            TBD
-            <small>Belum ditentukan</small>
-          </div>
-        )}
       </div>
     </article>
   );
@@ -158,6 +166,9 @@ export default async function HomePage({ searchParams }) {
   const filter = ["super-league", "acl-two", "shopee-cup"].includes(params?.ajang)
     ? params.ajang
     : "semua";
+  const tab = ["jadwal", "hasil", "klasemen", "bagan"].includes(params?.tab)
+    ? params.tab
+    : "jadwal";
 
   let data;
   try {
@@ -189,11 +200,18 @@ export default async function HomePage({ searchParams }) {
 
   const visible = (list) =>
     filter === "semua" ? list : list.filter((m) => m.competition === filter);
-  const upcomingVisible = visible(upcoming);
-  const finishedVisible = visible(
-    data.matches
-      .filter((m) => m.status === "finished")
-      .sort((a, b) => (b.match_date || "").localeCompare(a.match_date || "")),
+  // Satu daftar kronologis: kartu yang sama menampilkan jam sebelum
+  // laga dan skor besar di tengah setelah laga selesai diisi.
+  const tabMatches = data.matches.filter((m) =>
+    tab === "hasil" ? m.status === "finished" : m.status !== "finished",
+  );
+  const allVisible = visible(
+    [...tabMatches].sort((a, b) => {
+      if (!a.match_date && !b.match_date) return a.sort_order - b.sort_order;
+      if (!a.match_date) return 1;
+      if (!b.match_date) return -1;
+      return a.match_date.localeCompare(b.match_date) || a.sort_order - b.sort_order;
+    }),
   );
 
   const leagueStandings = data.standings
@@ -234,15 +252,15 @@ export default async function HomePage({ searchParams }) {
           ) : null}
         </div>
         <nav className="main-nav" aria-label="Navigasi utama">
-          <a href="#laga-berikutnya">Laga Berikutnya</a>
-          <a href="#jadwal">Jadwal &amp; Hasil</a>
-          <a href="#klasemen-liga">Klasemen Liga</a>
-          <a href="#klasemen-shopee">Grup B Shopee Cup</a>
+          <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}>Jadwal</a>
+          <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}>Hasil</a>
+          <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}>Klasemen</a>
+          <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}>Bagan ACL Two</a>
         </nav>
       </header>
 
       <main className="container">
-        {nextMatch ? (
+        {tab === "jadwal" && nextMatch ? (
           <section className="section" id="laga-berikutnya">
             <div className="next-match">
               <p className="next-match-label">
@@ -280,16 +298,19 @@ export default async function HomePage({ searchParams }) {
           </section>
         ) : null}
 
+        {tab === "jadwal" || tab === "hasil" ? (
         <section className="section" id="jadwal">
           <div className="section-head">
-            <h2 className="section-title display">Jadwal &amp; Hasil</h2>
+            <h2 className="section-title display">
+              {tab === "hasil" ? "Hasil Pertandingan" : "Jadwal Pertandingan"}
+            </h2>
             <div className="section-note">Semua waktu WIB · HOME = kandang, AWAY = tandang</div>
           </div>
           <div className="filter-row" role="navigation" aria-label="Filter ajang">
             {filters.map(([value, label]) => (
               <a
                 key={value}
-                href={value === "semua" ? "/#jadwal" : `/?ajang=${value}#jadwal`}
+                href={value === "semua" ? `/?tab=${tab}` : `/?tab=${tab}&ajang=${value}`}
                 className={`filter-chip${filter === value ? " active" : ""}`}
               >
                 {label}
@@ -297,33 +318,29 @@ export default async function HomePage({ searchParams }) {
             ))}
           </div>
 
-          <h3 className="display" style={{ color: "#fff", margin: "6px 0 12px" }}>
-            Laga Mendatang
-          </h3>
-          {upcomingVisible.length ? (
+          <p className="score-hint">
+            {tab === "hasil"
+              ? "Semua laga yang sudah dimainkan, skor besar di tengah kartu. Laga berikutnya ada di tab Jadwal."
+              : "Jam kickoff di tengah kartu; begitu laga selesai, kartu yang sama menampilkan skor besar di tengah dan pindah ke tab Hasil."}
+          </p>
+          {allVisible.length ? (
             <div className="match-list">
-              {upcomingVisible.map((match) => (
-                <MatchCard key={match.id} match={match} />
+              {allVisible.map((match) => (
+                <MatchCard
+                  key={match.id}
+                  match={match}
+                  isNext={nextMatch && match.id === nextMatch.id}
+                />
               ))}
             </div>
           ) : (
-            <p className="empty-note">Tidak ada laga mendatang pada ajang ini.</p>
-          )}
-
-          <h3 className="display" style={{ color: "#fff", margin: "28px 0 12px" }}>
-            Hasil Terakhir
-          </h3>
-          {finishedVisible.length ? (
-            <div className="match-list">
-              {finishedVisible.map((match) => (
-                <MatchCard key={match.id} match={match} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty-note">Belum ada hasil tercatat pada ajang ini.</p>
+            <p className="empty-note">Tidak ada laga pada ajang ini.</p>
           )}
         </section>
+        ) : null}
 
+        {tab === "klasemen" ? (
+        <>
         <section className="section" id="klasemen-liga">
           <div className="section-head">
             <h2 className="section-title display">Klasemen Super League</h2>
@@ -349,6 +366,28 @@ export default async function HomePage({ searchParams }) {
             footnote="Setelah matchday 4, 17 Desember 2026. Empat tim teratas grup melaju ke perempat final."
           />
         </section>
+        </>
+        ) : null}
+
+        {tab === "bagan" ? (
+        <section className="section" id="bagan-acl-two">
+          <div className="section-head">
+            <h2 className="section-title display">Bagan ACL Two</h2>
+            <div className="section-note">Ketuk gambar untuk membuka penuh</div>
+          </div>
+          <a href={BAGAN_ACL_TWO} target="_blank" rel="noreferrer" className="bagan-link">
+            <img
+              src={BAGAN_ACL_TWO}
+              alt="Bagan babak gugur ACL Two wilayah Barat dan Timur sampai final"
+              className="bagan-img"
+            />
+          </a>
+          <p className="score-hint" style={{ marginTop: 12 }}>
+            Wilayah Barat di kiri, Wilayah Timur di kanan, final 15 Mei 2027 di tengah.
+            Persib menghadapi BG Pathum United pada 11 dan 18 Februari 2027.
+          </p>
+        </section>
+        ) : null}
       </main>
 
       <footer className="site-footer">
