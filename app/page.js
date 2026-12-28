@@ -511,10 +511,6 @@ export default async function HomePage({ searchParams }) {
                       <div className="squad-name">{p.name}</div>
                       <span className="squad-pos">{p.position}</span>
                     </div>
-                    <div className="squad-side">
-                      <span>{title}</span>
-                      {p.number ? <small>No. punggung {p.number}</small> : <small>Staf pelatih</small>}
-                    </div>
                   </div>
                 ))}
               </div>
