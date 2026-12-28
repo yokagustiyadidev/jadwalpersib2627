@@ -729,9 +729,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
 .squad-info { flex: 1; min-width: 0; }
 .squad-name { font-size: 17px; font-weight: 650; line-height: 1.25; color: #fff; }
 .squad-pos { margin-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.squad-number { flex: none; width: 52px; height: 60px; display: flex; align-items: center; justify-content: center; padding-bottom: 10px; box-sizing: border-box; color: #fff; font-size: 28px; font-weight: 700; line-height: 1; background: linear-gradient(180deg, #1e7ad9, #0b4f9e); clip-path: polygon(0 0, 100% 0, 100% 55%, 82% 82%, 50% 100%, 18% 82%, 0 55%); }
+.squad-number { flex: none; min-width: 44px; text-align: right; color: #ffd23f; font-size: 30px; font-weight: 700; line-height: 1; }
 @media (max-width: 720px) { .squad-list { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .stat-photo { width: 46px; height: 46px; } .squad-photo { width: 56px; height: 56px; } .squad-name { font-size: 16px; } .squad-number { font-size: 24px; width: 44px; height: 52px; } }
+@media (max-width: 520px) { .stat-photo { width: 46px; height: 46px; } .squad-photo { width: 56px; height: 56px; } .squad-name { font-size: 16px; } .squad-number { font-size: 26px; min-width: 36px; } }
 .calendar-btn { display: inline-block; border: 1px solid var(--blue-bright, #4da3ff); color: #cfe6ff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; text-decoration: none; }
 .calendar-btn:hover { background: var(--blue, #1c6dd9); color: #fff; }
 .calendar-btn-big { padding: 8px 18px; font-size: 14px; margin-top: 10px; }
