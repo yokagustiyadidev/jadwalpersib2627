@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, getData, updateBracket, updateMatch, updateStanding, updateStat } from "../../../lib/db.js";
+import { addMatch, getData, updateBracket, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -185,6 +185,22 @@ export async function POST(request) {
       const tie = await updateBracket(body.id, fields);
       if (!tie) return NextResponse.json({ error: "Pasangan bagan tidak ditemukan." }, { status: 404 });
       return NextResponse.json({ ok: true, tie });
+    }
+
+    if (body.action === "updatePerforma") {
+      const week = intOrNull(body.week);
+      if (week === undefined || week === null || week < 1) {
+        return NextResponse.json({ error: "week wajib bilangan pekan yang valid." }, { status: 400 });
+      }
+      const fields = {};
+      for (const key of ["position", "points", "played"]) {
+        if (key in body) {
+          const value = intOrNull(body[key]);
+          if (value === undefined) return NextResponse.json({ error: `${key} tidak valid.` }, { status: 400 });
+          fields[key] = value;
+        }
+      }
+      return NextResponse.json({ ok: true, performa: await updatePerforma(week, fields) });
     }
 
     return NextResponse.json({ error: "action tidak dikenal." }, { status: 400 });

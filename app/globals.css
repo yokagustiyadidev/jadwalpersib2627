@@ -894,3 +894,94 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
   .countdown-cell { width: 70px; padding: 12px 0 10px; }
   .countdown-num { font-size: 32px; }
 }
+
+/* ---------- 28 Des malam: kartu laga berikutnya ringkas + ornamen tiga warna tetap ---------- */
+.next-match {
+  padding: 18px 24px 20px;
+  background:
+    var(--tricolor) top left / 100% 4px no-repeat,
+    linear-gradient(115deg, transparent 0 82%, rgba(28,109,217,.26) 82% 84%, transparent 84% 89%, rgba(28,109,217,.15) 89% 94%, transparent 94%),
+    radial-gradient(560px 220px at 88% 0%, rgba(28,109,217,.28), transparent 62%),
+    linear-gradient(180deg, #0a2547, #071a33);
+}
+.next-match-label { margin: 0 0 14px; gap: 12px; }
+.next-pill { padding: 6px 14px; font-size: 12px; }
+.next-comp { font-size: 13px; }
+.next-match-teams { gap: clamp(10px, 3vw, 36px); }
+.next-team { gap: clamp(10px, 2vw, 18px); }
+.next-team img { width: clamp(48px, 7vw, 72px); height: clamp(54px, 7.8vw, 80px); }
+.next-team-name { font-size: clamp(20px, 3.2vw, 34px); }
+.next-vs { font-size: clamp(24px, 3.4vw, 38px); }
+.next-match-info { margin-top: 16px; padding-top: 14px; font-size: 14px; }
+.next-match-info span { padding: 0 16px; }
+.countdown { gap: 10px; margin-top: 16px; }
+.countdown-cell { width: 72px; padding: 10px 0 8px; border-radius: 12px; }
+.countdown-num { font-size: 28px; }
+.countdown-unit { margin-top: 4px; font-size: 11px; }
+.next-match .calendar-btn-big { margin-top: 16px; padding: 10px 20px; font-size: 14px; }
+@media (max-width: 760px) {
+  .next-match { padding: 16px 14px 18px; }
+  .next-match-teams { flex-direction: row; gap: 10px; }
+  .next-team { flex-direction: column; text-align: center; gap: 6px; flex: 1; }
+  .next-team img { width: 52px; height: 58px; }
+  .next-team-name { font-size: 18px; }
+  .next-vs { font-size: 22px; }
+  .next-match-info { font-size: 13px; }
+  .next-match-info span { padding: 0 8px; }
+  .countdown { gap: 8px; }
+  .countdown-cell { width: 62px; padding: 9px 0 7px; }
+  .countdown-num { font-size: 24px; }
+}
+
+/* Ornamen maung + latar stadion gelap (referensi yoka) */
+.site-header {
+  background:
+    linear-gradient(180deg, rgba(4,16,31,.72), rgba(4,16,31,.88)),
+    url("/ornamen/stadion?v=1") center 38% / cover no-repeat,
+    var(--navy-900);
+}
+.next-match {
+  background:
+    var(--tricolor) top left / 100% 4px no-repeat,
+    url("/ornamen/maung?v=1") right -30px bottom -46px / 300px auto no-repeat,
+    linear-gradient(180deg, rgba(7,26,51,.82), rgba(7,26,51,.94)),
+    url("/ornamen/stadion?v=1") center 30% / cover no-repeat,
+    linear-gradient(180deg, #0a2547, #071a33);
+}
+@media (max-width: 760px) {
+  .next-match { background-size: 100% 4px, 190px auto, cover, cover, cover; background-position: top left, right -34px bottom -30px, center, center 30%, center; }
+}
+
+/* Skuad gaya referensi yoka: kartu baris gelap, nomor kuning besar kiri,
+   foto kotak apa adanya (background foto tidak dihapus), pill posisi,
+   info kelompok di kanan. */
+.squad-list { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.squad-row {
+  gap: 14px; padding: 12px 16px 12px 14px;
+  background: linear-gradient(100deg, #0a2547, #071a33 70%);
+  border: 1px solid #1e3a5f; border-radius: 14px;
+}
+.squad-number {
+  flex: none; min-width: 52px; text-align: center;
+  color: #ffd23f; font-size: 44px; font-weight: 700; line-height: 1;
+}
+.squad-photo { width: 72px; height: 72px; border-radius: 10px; }
+.squad-name { font-size: 17px; }
+.squad-pos {
+  display: inline-block; margin-top: 6px; padding: 3px 10px;
+  border: 1px solid #2a4a73; border-radius: 999px;
+  background: rgba(28,109,217,.16); color: #c9dcf2;
+  font-size: 11px; letter-spacing: .06em;
+}
+.squad-side {
+  flex: none; text-align: right; color: #9db9d8; font-size: 12px;
+  display: flex; flex-direction: column; gap: 3px; max-width: 110px;
+}
+.squad-side small { color: #6f8fb5; font-size: 11px; }
+@media (max-width: 900px) { .squad-list { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .squad-row { gap: 10px; padding: 10px 12px; }
+  .squad-number { min-width: 40px; font-size: 34px; }
+  .squad-photo { width: 60px; height: 60px; }
+  .squad-side { display: none; }
+}

@@ -199,7 +199,7 @@ export default async function HomePage({ searchParams }) {
   const filter = ["super-league", "acl-two", "shopee-cup"].includes(params?.ajang)
     ? params.ajang
     : "semua";
-  const tab = ["jadwal", "hasil", "klasemen", "statistik", "skuad", "bagan"].includes(params?.tab)
+  const tab = ["jadwal", "hasil", "klasemen", "statistik", "performa", "skuad", "bagan"].includes(params?.tab)
     ? params.tab
     : "jadwal";
 
@@ -289,6 +289,7 @@ export default async function HomePage({ searchParams }) {
           <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Hasil</a>
           <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Klasemen</a>
           <a href="/?tab=statistik" className={tab === "statistik" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Statistik</a>
+          <a href="/?tab=performa" className={tab === "performa" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 15l4-5 3 3 5-7"/></svg>Performa</a>
           <a href="/?tab=skuad" className={tab === "skuad" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .6 3.3 2.1 3.8 4.7"/></svg>Skuad</a>
           <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>Bagan ACL Two</a>
         </nav>
@@ -425,13 +426,6 @@ export default async function HomePage({ searchParams }) {
           );
           return (
             <>
-              <section className="section" id="grafik-persib">
-                <div className="section-head">
-                  <h2 className="section-title display">Grafik Permainan Persib</h2>
-                  <div className="section-note">Super League · dari hasil laga</div>
-                </div>
-                <PersibCharts matches={data.matches} />
-              </section>
               <section className="section" id="top-skor">
                 <div className="section-head">
                   <h2 className="section-title display">Pencetak Gol Terbanyak</h2>
@@ -459,6 +453,34 @@ export default async function HomePage({ searchParams }) {
           );
         })() : null}
 
+        {tab === "performa" ? (() => {
+          const perf = [...(data.performa || [])].sort((a, b) => a.week - b.week);
+          const known = perf.filter((p) => p.position != null);
+          const last = known[known.length - 1];
+          const best = known.length ? Math.min(...known.map((p) => p.position)) : null;
+          const missing = perf.filter((p) => p.position == null).map((p) => p.week);
+          return (
+            <section className="section" id="performa-persib">
+              <div className="section-head">
+                <h2 className="section-title display">Performa Persib</h2>
+                <div className="section-note">Super League · posisi klasemen per pekan</div>
+              </div>
+              <p className="score-hint">
+                Naik-turun peringkat Persib di klasemen tiap pekan
+                {last ? ` — terakhir peringkat ${last.position} pada pekan ${last.week}` : ""}
+                {best ? `, terbaik peringkat ${best}` : ""}. Makin ke atas garisnya, makin baik peringkatnya.
+              </p>
+              <PersibCharts matches={data.matches} performa={perf} />
+              {missing.length ? (
+                <p className="table-footnote">
+                  Posisi pekan {missing.join(", ")} belum ditemukan dari sumber klasemen per pekan,
+                  jadi garisnya putus di titik itu dan tidak dikarang.
+                </p>
+              ) : null}
+            </section>
+          );
+        })() : null}
+
         {tab === "skuad" ? (() => {
           const groups = [["staf", "Staf Pelatih"], ["kiper", "Penjaga Gawang"], ["bek", "Pemain Belakang"], ["tengah", "Pemain Tengah"], ["depan", "Penyerang"]];
           return groups.map(([role, title]) => {
@@ -472,12 +494,16 @@ export default async function HomePage({ searchParams }) {
               <div className="squad-list">
                 {members.map((p) => (
                   <div key={p.slug} className="squad-row">
+                    <div className="squad-number display">{p.number || "–"}</div>
                     <img src={`/foto/${p.slug}?v=9`} alt={p.name} className="squad-photo" loading="lazy" />
                     <div className="squad-info">
                       <div className="squad-name">{p.name}</div>
-                      <div className="squad-pos">{p.position}</div>
+                      <span className="squad-pos">{p.position}</span>
                     </div>
-                    {p.number ? <div className="squad-number display">{p.number}</div> : null}
+                    <div className="squad-side">
+                      <span>{title}</span>
+                      {p.number ? <small>No. punggung {p.number}</small> : <small>Staf pelatih</small>}
+                    </div>
                   </div>
                 ))}
               </div>
