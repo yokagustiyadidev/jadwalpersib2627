@@ -5,9 +5,10 @@ export const dynamic = "force-dynamic";
 
 // Saran, komentar, dan rating aplikasi dari pengguna.
 // Anti-spam sederhana: honeypot, batas panjang, batas tautan,
-// satu penilaian per perangkat (kirim ulang memperbarui), dan
-// batas jumlah kiriman per alamat IP per jam. Moderasi lewat
-// API admin aksi deleteFeedback.
+// dan batas jumlah kiriman per alamat IP per jam. Setiap kiriman
+// tersimpan sebagai baris baru (komentar lama tidak tertimpa);
+// rata-rata rating dihitung dari kiriman terakhir tiap perangkat.
+// Moderasi lewat API admin aksi deleteFeedback.
 
 const recentByIp = new Map(); // ipHash -> [timestamp]
 const MAX_PER_HOUR = 6;
