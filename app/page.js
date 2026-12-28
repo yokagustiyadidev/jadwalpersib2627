@@ -64,12 +64,18 @@ function MatchCard({ match, isNext }) {
         {isNext ? <span className="next-flag">Berikutnya</span> : null}
       </div>
       <div className="match-main">
-        <div className="match-teams">
-          <span className="team-side team-home">
-            <Logo name={homeLogo} alt={`Logo ${homeTeam}`} />
-            <span className="team-name">{homeTeam}</span>
-          </span>
-          <span className="match-center">
+        <div className="match-body">
+          <div className="match-teams">
+            <span className="team-side">
+              <Logo name={homeLogo} alt={`Logo ${homeTeam}`} />
+              <span className="team-name">{homeTeam}</span>
+            </span>
+            <span className="team-side">
+              <Logo name={awayLogo} alt={`Logo ${awayTeam}`} />
+              <span className="team-name">{awayTeam}</span>
+            </span>
+          </div>
+          <span className="match-value">
             {finished && homeScore !== null && awayScore !== null ? (
               <>
                 <span className="score">
@@ -90,10 +96,6 @@ function MatchCard({ match, isNext }) {
                 <span className="kickoff-unit">Belum ditentukan</span>
               </>
             )}
-          </span>
-          <span className="team-side team-away">
-            <Logo name={awayLogo} alt={`Logo ${awayTeam}`} />
-            <span className="team-name">{awayTeam}</span>
           </span>
         </div>
         <div className="match-meta">
@@ -218,7 +220,7 @@ export default async function HomePage({ searchParams }) {
   const visible = (list) =>
     filter === "semua" ? list : list.filter((m) => m.competition === filter);
   // Satu daftar kronologis: kartu yang sama menampilkan jam sebelum
-  // laga dan skor setelah nama klub begitu laga selesai diisi.
+  // laga dan skor di kanan kartu begitu laga selesai diisi.
   const tabMatches = data.matches.filter((m) =>
     tab === "hasil" ? m.status === "finished" : m.status !== "finished",
   );
@@ -337,8 +339,8 @@ export default async function HomePage({ searchParams }) {
 
           <p className="score-hint">
             {tab === "hasil"
-              ? "Semua laga yang sudah dimainkan, skor tampil setelah nama klub. Laga berikutnya ada di tab Jadwal."
-              : "Jam kickoff tampil setelah nama klub; begitu laga selesai, kartu yang sama menampilkan skor dan pindah ke tab Hasil."}
+              ? "Semua laga yang sudah dimainkan, skor tampil di kanan kartu. Laga berikutnya ada di tab Jadwal."
+              : "Jam kickoff tampil di kanan kartu; begitu laga selesai, posisi yang sama menampilkan skor dan kartunya pindah ke tab Hasil."}
           </p>
           {allVisible.length ? (
             <div className="match-list">

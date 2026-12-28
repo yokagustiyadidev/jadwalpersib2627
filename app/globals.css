@@ -571,36 +571,90 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
   .header-title { font-size: 27px; }
 }
 
-/* ---------- Menu segmented pill ---------- */
+/* ---------- Menu pill terpisah, sama seperti filter ajang ---------- */
+.site-header {
+  background-image: var(--tricolor);
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 3px;
+  border-bottom: 1px solid var(--line);
+}
 .main-nav {
-  max-width: 1040px;
-  width: calc(100% - 40px);
-  margin: 18px auto 14px;
-  padding: 4px;
-  gap: 4px;
-  background: var(--navy-800);
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  max-width: 1080px;
+  width: auto;
+  margin: 16px auto 0;
+  padding: 0 20px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   overflow: visible;
 }
 .main-nav a {
-  flex: 1 1 0;
+  flex: none;
   text-align: center;
-  padding: 9px 8px;
-  border-bottom: none;
-  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  padding: 7px 16px;
   color: #c9dcf2;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  background: var(--navy-800);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
-.main-nav a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.main-nav a:hover { color: #fff; border-color: var(--blue-bright); background: var(--navy-800); }
 .main-nav a.active {
   color: #fff;
   background: var(--blue);
   background-image: none;
-  border-bottom-color: transparent;
-  box-shadow: inset 0 -3px 0 var(--crest-yellow);
+  border-color: var(--blue);
+  box-shadow: none;
 }
+
+/* ---------- Kartu laga: tim rata kiri, jam/skor di kanan ---------- */
+.match-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.match-teams {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 17px;
+  min-width: 0;
+}
+.match-teams img { width: 36px; height: 36px; }
+.team-side { gap: 10px; }
+.team-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.match-value {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  border-left: 1px solid rgba(255,255,255,0.1);
+  padding-left: 18px;
+  min-width: 76px;
+}
+.kickoff { font-size: 19px; font-weight: 600; }
+.kickoff-unit { margin-top: 2px; }
+.score { font-size: 25px; }
+.result-tag { margin-top: 3px; }
+
 @media (max-width: 640px) {
-  .main-nav { width: calc(100% - 32px); margin: 14px auto 12px; padding: 3px; gap: 3px; }
-  .main-nav a { font-size: 12px; letter-spacing: 0.03em; padding: 8px 2px; }
+  .main-nav { padding: 0 16px 14px; margin-top: 14px; gap: 7px; }
+  .main-nav a { font-size: 13px; letter-spacing: 0.04em; padding: 6px 13px; }
+  .match-body { gap: 12px; }
+  .match-teams { font-size: 15px; gap: 6px; }
+  .match-teams img { width: 30px; height: 30px; }
+  .team-side { gap: 8px; }
+  .match-value { padding-left: 12px; min-width: 62px; }
+  .kickoff { font-size: 16px; }
+  .score { font-size: 21px; }
 }
