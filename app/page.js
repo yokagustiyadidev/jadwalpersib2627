@@ -2,6 +2,7 @@ import { getData } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
 import { BAGAN_ACL_TWO } from "../lib/bagan.js";
 import Countdown from "./countdown.js";
+import SearchMatches from "./search.js";
 
 export const dynamic = "force-dynamic";
 
@@ -105,7 +106,20 @@ function MatchCard({ match, isNext }) {
           <span className="badge badge-comp">{COMPETITIONS[match.competition]}</span>
           {match.venue ? <span>{match.venue}</span> : null}
           {match.note ? <span>{match.note}</span> : null}
+          {!finished && match.match_date ? (
+            <a className="calendar-btn" href={`/kalender?id=${match.id}`}>+ Kalender</a>
+          ) : null}
         </div>
+        {finished && match.score_persib > 0 ? (
+          <details className="scorers">
+            <summary>Pencetak gol Persib</summary>
+            {match.scorers ? (
+              <ul>{match.scorers.split(";").map((g) => <li key={g}>{g.trim()}</li>)}</ul>
+            ) : (
+              <p>Data pencetak gol laga ini belum tersedia.</p>
+            )}
+          </details>
+        ) : null}
       </div>
     </article>
   );
@@ -185,7 +199,7 @@ export default async function HomePage({ searchParams }) {
   const filter = ["super-league", "acl-two", "shopee-cup"].includes(params?.ajang)
     ? params.ajang
     : "semua";
-  const tab = ["jadwal", "hasil", "klasemen", "bagan"].includes(params?.tab)
+  const tab = ["jadwal", "hasil", "klasemen", "statistik", "skuad", "bagan"].includes(params?.tab)
     ? params.tab
     : "jadwal";
 
@@ -195,6 +209,7 @@ export default async function HomePage({ searchParams }) {
   } catch (error) {
     return (
       <main className="container">
+        <SearchMatches matches={data.matches} />
         <p className="notice notice-error">
           Data belum bisa dimuat. {String(error?.message || error)}
         </p>
@@ -274,6 +289,8 @@ export default async function HomePage({ searchParams }) {
           <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}>Jadwal</a>
           <a href="/?tab=hasil" className={tab === "hasil" ? "active" : ""}>Hasil</a>
           <a href="/?tab=klasemen" className={tab === "klasemen" ? "active" : ""}>Klasemen</a>
+          <a href="/?tab=statistik" className={tab === "statistik" ? "active" : ""}>Statistik</a>
+          <a href="/?tab=skuad" className={tab === "skuad" ? "active" : ""}>Skuad</a>
           <a href="/?tab=bagan" className={tab === "bagan" ? "active" : ""}>Bagan ACL Two</a>
         </nav>
       </header>
@@ -313,6 +330,7 @@ export default async function HomePage({ searchParams }) {
                 {nextMatch.note ? <> · {nextMatch.note}</> : null}
               </div>
               {kickoffTarget(nextMatch) ? <Countdown target={kickoffTarget(nextMatch)} /> : null}
+              <p><a className="calendar-btn calendar-btn-big" href={`/kalender?id=${nextMatch.id}`}>+ Tambah ke Kalender</a></p>
             </div>
           </section>
         ) : null}
@@ -387,6 +405,71 @@ export default async function HomePage({ searchParams }) {
         </section>
         </>
         ) : null}
+
+        {tab === "statistik" ? (() => {
+          const bySlug = Object.fromEntries((data.people || []).map((p) => [p.slug, p]));
+          const stats = (data.stats || []).map((t) => ({ ...t, person: bySlug[t.slug], total: t.goals_league + t.goals_acl + t.goals_shopee }));
+          const scorers = stats.filter((t) => t.total > 0).sort((a, b) => b.total - a.total || b.goals_league - a.goals_league);
+          const assists = stats.filter((t) => t.assists_league > 0).sort((a, b) => b.assists_league - a.assists_league);
+          const row = (t, i, value, label) => (
+            <div key={t.slug} className="stat-row">
+              <span className="stat-rank display">{i + 1}</span>
+              <img src={`/foto/${t.slug}`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
+              <span className="stat-name">
+                <strong>{t.person?.name || t.slug}</strong>
+                <small>{t.person?.position || ""}{t.person?.number ? ` · No. ${t.person.number}` : ""}</small>
+              </span>
+              <span className="stat-value display">{value}<small>{label}</small></span>
+            </div>
+          );
+          return (
+            <>
+              <section className="section" id="top-skor">
+                <div className="section-head">
+                  <h2 className="section-title display">Pencetak Gol Terbanyak</h2>
+                  <div className="section-note">Semua ajang · per 20 Desember 2026</div>
+                </div>
+                <div className="stat-list">
+                  {scorers.map((t, i) => row(t, i, t.total, `gol · Liga ${t.goals_league} · ACL ${t.goals_acl} · Shopee ${t.goals_shopee}`))}
+                </div>
+              </section>
+              <section className="section" id="top-assist">
+                <div className="section-head">
+                  <h2 className="section-title display">Assist Terbanyak</h2>
+                  <div className="section-note">Super League · per 20 Desember 2026</div>
+                </div>
+                <div className="stat-list">
+                  {assists.map((t, i) => row(t, i, t.assists_league, "assist"))}
+                </div>
+                <p className="table-footnote">
+                  Gol dihitung dari Super League, ACL Two, dan Shopee Cup. Assist hanya Super League,
+                  dicocokkan per laga dari data FotMob dan laporan media karena operator liga tidak
+                  menerbitkan statistik assist resmi. Sumber diolah infobdg.com dari I.League, AFC, dan persib.co.id.
+                </p>
+              </section>
+            </>
+          );
+        })() : null}
+
+        {tab === "skuad" ? (() => {
+          const groups = [["staf", "Staf Pelatih"], ["kiper", "Penjaga Gawang"], ["bek", "Pemain Belakang"], ["tengah", "Pemain Tengah"], ["depan", "Penyerang"]];
+          return groups.map(([role, title]) => (
+            <section className="section" key={role} id={`skuad-${role}`}>
+              <div className="section-head">
+                <h2 className="section-title display">{title}</h2>
+              </div>
+              <div className="squad-grid">
+                {(data.people || []).filter((p) => p.role === role).map((p) => (
+                  <div key={p.slug} className="squad-card">
+                    <img src={`/foto/${p.slug}`} alt={p.name} className="squad-photo" loading="lazy" />
+                    <div className="squad-name">{p.number ? <span className="squad-number display">{p.number}</span> : null}{p.name}</div>
+                    <div className="squad-pos">{p.position}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ));
+        })() : null}
 
         {tab === "bagan" ? (
         <section className="section" id="bagan-acl-two">

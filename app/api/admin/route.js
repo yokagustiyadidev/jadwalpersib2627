@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, getData, updateMatch, updateStanding } from "../../../lib/db.js";
+import { addMatch, getData, updateMatch, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -153,6 +153,20 @@ export async function POST(request) {
       const standing = await updateStanding(body.id, fields);
       if (!standing) return NextResponse.json({ error: "Baris klasemen tidak ditemukan." }, { status: 404 });
       return NextResponse.json({ ok: true, standing });
+    }
+
+    if (body.action === "updateStat") {
+      if (!body.slug) return NextResponse.json({ error: "slug wajib diisi." }, { status: 400 });
+      const fields = {};
+      for (const key of ["goals_league", "goals_acl", "goals_shopee", "assists_league"]) {
+        if (key in body) {
+          const value = intOrNull(body[key]);
+          if (value === undefined || value === null) return NextResponse.json({ error: `${key} tidak valid.` }, { status: 400 });
+          fields[key] = value;
+        }
+      }
+      if ("updated_at" in body) fields.updated_at = body.updated_at || null;
+      return NextResponse.json({ ok: true, stat: await updateStat(String(body.slug), fields) });
     }
 
     return NextResponse.json({ error: "action tidak dikenal." }, { status: 400 });
