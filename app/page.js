@@ -209,7 +209,6 @@ export default async function HomePage({ searchParams }) {
   } catch (error) {
     return (
       <main className="container">
-        <SearchMatches matches={data.matches} />
         <p className="notice notice-error">
           Data belum bisa dimuat. {String(error?.message || error)}
         </p>
@@ -296,6 +295,7 @@ export default async function HomePage({ searchParams }) {
       </header>
 
       <main className="container">
+        <SearchMatches matches={data.matches} />
         {tab === "jadwal" && nextMatch ? (
           <section className="section" id="laga-berikutnya">
             <div className="next-match">
