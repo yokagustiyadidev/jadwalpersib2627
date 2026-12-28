@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, deleteFeedback, getData, listFeedback, restoreFeedback, updateBracket, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
+import { addMatch, deleteFeedback, getData, listFeedback, restoreFeedback, updateBracket, updateFeedback, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -211,6 +211,25 @@ export async function POST(request) {
 
     if (body.action === "listFeedback") {
       return NextResponse.json({ ok: true, feedback: await listFeedback() });
+    }
+
+    if (body.action === "updateFeedback") {
+      const fields = {};
+      if (body.name !== undefined) fields.name = String(body.name).trim().slice(0, 40);
+      if (body.rating !== undefined) {
+        const rating = Number(body.rating);
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+          return NextResponse.json({ error: "Rating harus 1 sampai 5 bintang." }, { status: 400 });
+        }
+        fields.rating = rating;
+      }
+      if (body.comment !== undefined) fields.comment = String(body.comment).trim().slice(0, 500);
+      if (!Object.keys(fields).length) {
+        return NextResponse.json({ error: "Tidak ada field yang diubah." }, { status: 400 });
+      }
+      const row = await updateFeedback(body.id, fields);
+      if (!row) return NextResponse.json({ error: "Komentar tidak ditemukan." }, { status: 404 });
+      return NextResponse.json({ ok: true, feedback: row });
     }
 
     if (body.action === "restoreFeedback") {
