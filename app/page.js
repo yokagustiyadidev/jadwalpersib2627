@@ -299,7 +299,7 @@ export default async function HomePage({ searchParams }) {
       </header>
 
       <main className="container">
-        <SearchMatches matches={data.matches} />
+        {tab === "jadwal" ? <SearchMatches matches={data.matches} /> : null}
         {tab === "jadwal" && nextMatch ? (
           <section className="section" id="laga-berikutnya">
             <div className="next-match">
