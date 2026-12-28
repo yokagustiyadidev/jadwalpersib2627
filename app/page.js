@@ -275,7 +275,7 @@ export default async function HomePage({ searchParams }) {
           <img src="/logo/persib?v=2" alt="Logo Persib Bandung" className="header-crest" />
           <div>
             <h1 className="header-title display">
-              Jadwal <span className="accent">Persib</span>
+              Jadwal<span className="accent">sib!</span>
             </h1>
             <p className="header-sub">Musim 2026/2027</p>
           </div>

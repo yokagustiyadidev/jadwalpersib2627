@@ -1023,3 +1023,9 @@ button.fb-star { cursor: pointer; }
 @media (max-width: 760px) {
   .fb-grid { grid-template-columns: 1fr; }
 }
+
+/* Jarak lega antara header dan pencarian */
+.search-box { margin-top: 18px; }
+@media (max-width: 760px) {
+  .search-box { margin-top: 16px; }
+}
