@@ -11,8 +11,8 @@ export default function manifest() {
     theme_color: "#04101F",
     lang: "id",
     icons: [
-      { src: "/ikon/192", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/ikon/512", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/ikon/192?v=2", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/ikon/512?v=2", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/ikon/maskable-512", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };

@@ -829,7 +829,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--crest-yellow); 
 .search-box { margin: 0 0 26px; }
 .search-label {
   font-size: 21px; font-weight: 700; color: #fff; margin-bottom: 14px;
-  border-left: 4px solid #0b6bff; padding-left: 12px; line-height: 1.2;
+  line-height: 1.2;
 }
 .search-input {
   padding: 17px 24px; font-size: 16px; background: rgba(10,37,71,.55);
