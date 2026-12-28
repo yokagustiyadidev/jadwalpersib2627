@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // Saran, komentar, rating aplikasi, dan dukungan donasi.
 // Data tersimpan di database lewat /api/feedback.
 
-const DONASI_NOMOR = "0858621944431";
+const DONASI_NOMOR = "085862194431";
 const DONASI_NAMA = "yokameonk";
 const SEABANK_NOMOR = "901846753821";
 const SEABANK_NAMA = "Yoka Gustiyadi";
