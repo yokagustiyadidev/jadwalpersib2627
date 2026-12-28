@@ -12,7 +12,7 @@ export async function GET(request) {
     "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=2592000",
     ETag: etag,
   };
-  if (request.headers.get("if-none-match") === etag) {
+  if ((request.headers.get("if-none-match") || "").replace(/^W\//, "") === etag) {
     return new Response(null, { status: 304, headers });
   }
   return new Response(bytes, { headers });

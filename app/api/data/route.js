@@ -16,7 +16,7 @@ export async function GET(request) {
       "CDN-Cache-Control": "public, s-maxage=30, stale-while-revalidate=600",
       ETag: etag,
     };
-    if (request.headers.get("if-none-match") === etag) {
+    if ((request.headers.get("if-none-match") || "").replace(/^W\//, "") === etag) {
       return new Response(null, { status: 304, headers });
     }
     return new Response(body, { headers });
