@@ -297,7 +297,7 @@ export default async function HomePage({ searchParams }) {
             ))}
           </div>
 
-          <h3 className="display" style={{ color: "var(--navy-900)", margin: "6px 0 12px" }}>
+          <h3 className="display" style={{ color: "#fff", margin: "6px 0 12px" }}>
             Laga Mendatang
           </h3>
           {upcomingVisible.length ? (
@@ -310,7 +310,7 @@ export default async function HomePage({ searchParams }) {
             <p className="empty-note">Tidak ada laga mendatang pada ajang ini.</p>
           )}
 
-          <h3 className="display" style={{ color: "var(--navy-900)", margin: "28px 0 12px" }}>
+          <h3 className="display" style={{ color: "#fff", margin: "28px 0 12px" }}>
             Hasil Terakhir
           </h3>
           {finishedVisible.length ? (
