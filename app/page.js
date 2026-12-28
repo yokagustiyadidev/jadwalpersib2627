@@ -277,7 +277,7 @@ export default async function HomePage({ searchParams }) {
             <h1 className="header-title display">
               Jadwal<span className="accent">sib!</span>
             </h1>
-            <p className="header-sub">Musim 2026/2027</p>
+            <p className="header-sub">Musim 2026/2027 · MANAH JEUNG GETIHNA * #NYAAHKAPERSIB</p>
           </div>
           {persibLeague ? (
             <div className="header-meta">
