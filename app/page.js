@@ -41,7 +41,7 @@ function resultTag(match) {
 
 function Logo({ name, alt, className }) {
   if (!name) return null;
-  return <img src={`/logo/${name}`} alt={alt} className={className} loading="lazy" />;
+  return <img src={`/logo/${name}?v=2`} alt={alt} className={className} loading="lazy" />;
 }
 
 function MatchCard({ match, isNext }) {
@@ -268,7 +268,7 @@ export default async function HomePage({ searchParams }) {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <img src="/logo/persib" alt="Logo Persib Bandung" className="header-crest" />
+          <img src="/logo/persib?v=2" alt="Logo Persib Bandung" className="header-crest" />
           <div>
             <h1 className="header-title display">
               Jadwal <span className="accent">Persib</span>
@@ -414,7 +414,7 @@ export default async function HomePage({ searchParams }) {
           const row = (t, i, value, label) => (
             <div key={t.slug} className="stat-row">
               <span className="stat-rank display">{i + 1}</span>
-              <img src={`/foto/${t.slug}`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
+              <img src={`/foto/${t.slug}?v=2`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
               <span className="stat-name">
                 <strong>{t.person?.name || t.slug}</strong>
                 <small>{t.person?.position || ""}{t.person?.number ? ` · No. ${t.person.number}` : ""}</small>
@@ -461,7 +461,7 @@ export default async function HomePage({ searchParams }) {
               <div className="squad-grid">
                 {(data.people || []).filter((p) => p.role === role).map((p) => (
                   <div key={p.slug} className="squad-card">
-                    <img src={`/foto/${p.slug}`} alt={p.name} className="squad-photo" loading="lazy" />
+                    <img src={`/foto/${p.slug}?v=2`} alt={p.name} className="squad-photo" loading="lazy" />
                     <div className="squad-name">{p.number ? <span className="squad-number display">{p.number}</span> : null}{p.name}</div>
                     <div className="squad-pos">{p.position}</div>
                   </div>

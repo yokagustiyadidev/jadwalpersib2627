@@ -1,12 +1,19 @@
 import { BAGAN_ACL_TWO } from "../../lib/bagan.js";
+import { createHash } from "crypto";
 
 export const dynamic = "force-static";
 
-// Gambar bagan ACL Two untuk aplikasi Android (sumber sama dengan web).
-export async function GET() {
-  const base64 = BAGAN_ACL_TWO.split(",")[1];
-  const bytes = Buffer.from(base64, "base64");
-  return new Response(bytes, {
-    headers: { "content-type": "image/webp", "cache-control": "public, max-age=86400" },
-  });
+// Gambar bagan ACL Two; cache seminggu + stale-while-revalidate + ETag.
+export async function GET(request) {
+  const bytes = Buffer.from(BAGAN_ACL_TWO.split(",")[1], "base64");
+  const etag = '"' + createHash("sha1").update(bytes).digest("hex") + '"';
+  const headers = {
+    "Content-Type": "image/webp",
+    "Cache-Control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=2592000",
+    ETag: etag,
+  };
+  if (request.headers.get("if-none-match") === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(bytes, { headers });
 }

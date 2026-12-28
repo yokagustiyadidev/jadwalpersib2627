@@ -1,11 +1,9 @@
 import { PHOTOS } from "../../../lib/photos.js";
+import { imageResponse } from "../../../lib/image-response.js";
 
-export async function GET(_request, { params }) {
+export async function GET(request, { params }) {
   const { slug } = await params;
   const data = PHOTOS[slug];
   if (!data) return new Response("Foto tidak ditemukan", { status: 404 });
-  const base64 = data.replace(/^data:image\/\w+;base64,/, "");
-  return new Response(Buffer.from(base64, "base64"), {
-    headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" },
-  });
+  return imageResponse(request, data);
 }
