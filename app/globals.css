@@ -1089,7 +1089,7 @@ button.filter-chip { font: inherit; cursor: pointer; }
 .info-icon { width: 17px; height: 17px; flex: none; }
 @media (max-width: 760px) {
   .next-match-teams { gap: 8px; }
-  .next-team { flex: 0 1 132px; }
+  .next-team { flex: 0 1 112px; }
   .next-team img { width: 76px; height: 84px; }
   .next-team-name { font-size: 14px; }
   .next-vs { font-size: 38px; }
