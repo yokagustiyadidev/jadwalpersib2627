@@ -11,11 +11,11 @@ export const dynamic = "force-static";
 export function GET() {
   return Response.json(
     {
-      versionCode: 39,
-      versionName: "4.8",
+      versionCode: 40,
+      versionName: "4.9",
       apkUrl: "https://jadwalsib.v-project.web.id/api/download-apk?src=app-update",
       releaseNotes:
-        "Bagan ACL Two minimalis ber garis penghubung dan statistik gol lebih rapi.",
+        "Prediksi skor laga berikutnya, bagan minimalis, statistik gol lebih rapi.",
     },
     {
       headers: {
