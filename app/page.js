@@ -1,7 +1,6 @@
 import { getData, getDataVersion } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
 import Countdown from "./countdown.js";
-import PrediksiSkor from "./prediksi.js";
 import FilterAjang from "./filter-ajang.js";
 import SearchMatches from "./search.js";
 import PersibCharts from "./charts.js";
@@ -345,12 +344,6 @@ export default async function HomePage({ searchParams }) {
                 {nextMatch.note ? <span>{nextMatch.note}</span> : null}
               </div>
               {kickoffTarget(nextMatch) ? <Countdown target={kickoffTarget(nextMatch)} /> : null}
-              <PrediksiSkor
-                matchId={nextMatch.id}
-                homeIsPersib={nextMatch.home_away === "HOME"}
-                leftName={nextMatch.home_away === "HOME" ? "Persib Bandung" : nextMatch.opponent}
-                rightName={nextMatch.home_away === "HOME" ? nextMatch.opponent : "Persib Bandung"}
-              />
               <p><a className="calendar-btn calendar-btn-big" href={`/kalender?id=${nextMatch.id}`}>Tambah ke Kalender <span aria-hidden="true">›</span></a></p>
             </div>
           </section>
