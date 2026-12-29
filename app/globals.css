@@ -1038,24 +1038,24 @@ button.fb-star { cursor: pointer; }
 /* ---------- Tombol Download APK di header (29 Des 2026) ---------- */
 .apk-download {
   margin-left: 18px; flex: none;
-  display: inline-flex; align-items: center; gap: 11px;
-  padding: 11px 20px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 16px; border-radius: 999px;
   background: #ffd23f; color: #04101f; text-decoration: none;
-  font-size: 17px; font-weight: 700; line-height: 1.05;
+  font-size: 16px; font-weight: 700; line-height: 1.05;
   border: 1px solid #ffd23f;
 }
 .apk-download:hover { background: #ffda5c; }
-.apk-download-icon { width: 22px; height: 22px; flex: none; }
-.apk-download-text { display: flex; flex-direction: column; gap: 2px; }
+.apk-download-icon { width: 18px; height: 18px; flex: none; }
+.apk-download-text { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
 .apk-download-text small {
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   font-style: normal; text-transform: none; letter-spacing: 0;
-  font-size: 11.5px; font-weight: 600; color: #4a3d05;
+  font-size: 11px; font-weight: 600; color: #4a3d05;
 }
 @media (max-width: 760px) {
   .apk-download {
-    margin-left: 0; width: 100%; justify-content: center;
-    padding: 12px 18px; font-size: 18px;
+    margin-left: 0; width: auto; justify-content: center;
+    padding: 8px 18px; font-size: 16px;
   }
 }
 @media (max-width: 760px) {
@@ -1067,8 +1067,8 @@ button.fb-star { cursor: pointer; }
   display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .apk-download-wrap .apk-download { margin-left: 0; }
-.apk-powered { font-size: 11.5px; letter-spacing: .04em; color: #9db9d8; }
+.apk-powered { font-size: 11px; letter-spacing: .04em; color: #9db9d8; }
 @media (max-width: 760px) {
-  .apk-download-wrap { margin-left: 0; width: 100%; }
-  .apk-download-wrap .apk-download { width: 100%; justify-content: center; }
+  .apk-download-wrap { margin-left: 0; width: 100%; align-items: center; }
+  .apk-download-wrap .apk-download { width: auto; justify-content: center; }
 }
