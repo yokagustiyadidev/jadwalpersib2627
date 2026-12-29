@@ -52,7 +52,7 @@ function InfoIcon({ kind }) {
   const paths = {
     kalender: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
     jam: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-    stadion: <><ellipse cx="12" cy="13" rx="9" ry="5.5" /><ellipse cx="12" cy="13" rx="4" ry="2" /><path d="M3.5 10.5C5 7.8 8.3 6 12 6s7 1.8 8.5 4.5" /></>,
+    stadion: <><path d="M4 7v5.5a8 4.5 0 0 0 16 0V7" /><ellipse cx="12" cy="7" rx="8" ry="3" /><ellipse cx="12" cy="7" rx="3.5" ry="1.3" /></>,
     penanda: <><path d="M5 21V4" /><path d="M5 4h12l-2.5 4L17 12H5" /></>,
   };
   return (
