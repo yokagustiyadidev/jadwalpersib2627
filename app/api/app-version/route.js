@@ -11,11 +11,11 @@ export const dynamic = "force-static";
 export function GET() {
   return Response.json(
     {
-      versionCode: 41,
-      versionName: "5.0",
+      versionCode: 42,
+      versionName: "5.1",
       apkUrl: "https://jadwalsib.v-project.web.id/api/download-apk?src=app-update",
       releaseNotes:
-        "Tebak skor laga berikutnya tanpa nama, filter ajang di Jadwal, bagan minimalis.",
+        "Update kini bisa diunduh langsung dari notifikasi. Kartu laga tampil baru: logo besar dekat VS dan ikon info putih.",
     },
     {
       headers: {

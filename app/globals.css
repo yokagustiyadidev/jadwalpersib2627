@@ -1101,3 +1101,5 @@ button.filter-chip { font: inherit; cursor: pointer; }
   .next-match-info span { padding: 0; }
   .next-match-info span + span { border-left: none; }
 }
+.info-icon-stadion { width: 21px; height: 21px; }
+@media (max-width: 760px) { .info-icon-stadion { width: 19px; height: 19px; } }
