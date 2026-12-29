@@ -1,9 +1,10 @@
-import { getData } from "../lib/db.js";
+import { getData, getDataVersion } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
 import Countdown from "./countdown.js";
 import SearchMatches from "./search.js";
 import PersibCharts from "./charts.js";
 import FeedbackSection from "./feedback.js";
+import LiveRefresh from "./live-refresh.js";
 
 export const dynamic = "force-dynamic";
 
@@ -208,8 +209,10 @@ export default async function HomePage({ searchParams }) {
   const sub = params?.sub === "performa" ? "performa" : "gol";
 
   let data;
+  let dataVersion = null;
   try {
     data = await getData();
+    try { dataVersion = await getDataVersion(); } catch {}
   } catch (error) {
     return (
       <main className="container">
@@ -259,8 +262,6 @@ export default async function HomePage({ searchParams }) {
     .sort((a, b) => a.position - b.position);
   const leagueUpdated = leagueStandings[0]?.updated_at;
   const shopeeUpdated = shopeeStandings[0]?.updated_at;
-  const persibLeague = leagueStandings.find((s) => s.team.startsWith("Persib"));
-
   const filters = [
     ["semua", "Semua Ajang"],
     ["super-league", "Super League"],
@@ -270,6 +271,7 @@ export default async function HomePage({ searchParams }) {
 
   return (
     <>
+      <LiveRefresh initialVersion={dataVersion} />
       <header className="site-header">
         <div className="header-inner">
           <img src="/logo/persib?v=2" alt="Logo Persib Bandung" className="header-crest" />
@@ -279,25 +281,20 @@ export default async function HomePage({ searchParams }) {
             </h1>
             <p className="header-sub">Musim 2026/2027 · MANAH JEUNG GETIHNA #NYAAHKAPERSIB</p>
           </div>
-          {persibLeague ? (
-            <div className="header-meta">
-              <strong>
-                Peringkat {persibLeague.position} · {persibLeague.points} poin
-              </strong>
-              Super League, {persibLeague.played} laga
-            </div>
-          ) : null}
-          <a
-            className="apk-download display"
-            href="/downloads/jadwalsib.apk"
-            download="jadwalsib.apk"
-          >
-            <svg className="apk-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>
-            <span className="apk-download-text">
-              Download APK Android
-              <small>v37 · 0,4 MB</small>
-            </span>
-          </a>
+          <div className="apk-download-wrap">
+            <a
+              className="apk-download display"
+              href="/downloads/JADWALSIB%21.apk"
+              download="JADWALSIB!.apk"
+            >
+              <svg className="apk-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>
+              <span className="apk-download-text">
+                Download APK Android
+                <small>0,4 MB</small>
+              </span>
+            </a>
+            <span className="apk-powered">Powered by V-Project</span>
+          </div>
         </div>
         <nav className="main-nav" aria-label="Navigasi utama">
           <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Jadwal</a>

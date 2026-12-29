@@ -107,3 +107,32 @@ agar `DATABASE_URL` terisi, lalu atur `ADMIN_PIN` secara manual.
 Logo klub dan font Oswald disematkan sebagai base64 (`lib/logos.js` dan
 `app/globals.css`) agar repo dapat di-push dan di-deploy utuh tanpa berkas
 biner; logo disajikan lewat rute `/logo/<nama>`.
+
+## Download APK & update aplikasi
+
+Tombol **Download APK Android** di header mengunduh file bernama
+`JADWALSIB!.apk` langsung dari web ini
+(`https://jadwalsib.v-project.web.id/downloads/JADWALSIB%21.apk`,
+rute dinamis `app/downloads/[file]/route.js`). APK tertanam
+sebagai base64 di `lib/apk-base64.js` agar repo tetap bisa di-push
+tanpa berkas biner.
+
+Aplikasi memeriksa `GET /api/app-version` saat dibuka dan di latar
+belakang (maks sekali per hari). Bila `versionCode` di endpoint itu
+lebih besar dari yang terpasang, pengguna menerima notifikasi
+"Update JADWALSIB! tersedia" dan dialog dengan tombol
+**Download Update** yang mengunduh APK baru lalu membuka pemasang
+Android.
+
+Merilis versi berikutnya, dalam satu deploy yang sama:
+
+1. Build APK baru dengan `versionCode` naik (kunci tanda tangan sama,
+   seed diperbarui) di proyek `jadwalpersib2627-apk`.
+2. Ganti isi `lib/apk-base64.js` dengan base64 APK baru itu dan
+   perbarui komentar ukuran/sha256 di
+   `lib/apk-response.js`.
+3. Naikkan `versionCode` dan `versionName` di
+   `app/api/app-version/route.js`, sesuaikan `releaseNotes`.
+4. Push ke `main`; setelah deploy, verifikasi unduhan
+   `JADWALSIB!.apk` cocok sha256-nya dengan build baru dan
+   `/api/app-version` mengembalikan versi baru.
