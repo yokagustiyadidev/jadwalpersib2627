@@ -1034,3 +1034,31 @@ button.fb-star { cursor: pointer; }
 @media (max-width: 760px) {
   .header-sub { letter-spacing: .06em; font-size: 11px; padding-right: 8px; }
 }
+
+/* ---------- Tombol Download APK di header (29 Des 2026) ---------- */
+.apk-download {
+  margin-left: 18px; flex: none;
+  display: inline-flex; align-items: center; gap: 11px;
+  padding: 11px 20px; border-radius: 999px;
+  background: #ffd23f; color: #04101f; text-decoration: none;
+  font-size: 17px; font-weight: 700; line-height: 1.05;
+  border: 1px solid #ffd23f;
+}
+.apk-download:hover { background: #ffda5c; }
+.apk-download-icon { width: 22px; height: 22px; flex: none; }
+.apk-download-text { display: flex; flex-direction: column; gap: 2px; }
+.apk-download-text small {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-style: normal; text-transform: none; letter-spacing: 0;
+  font-size: 11.5px; font-weight: 600; color: #4a3d05;
+}
+@media (max-width: 760px) {
+  .apk-download {
+    margin-left: 0; width: 100%; justify-content: center;
+    padding: 12px 18px; font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  /* Logo dan judul tetap sebaris di HP, slogan membungkus di bawah judul */
+  .header-inner > div:nth-child(2) { flex: 1 1 0; min-width: 0; }
+}

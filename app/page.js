@@ -287,6 +287,17 @@ export default async function HomePage({ searchParams }) {
               Super League, {persibLeague.played} laga
             </div>
           ) : null}
+          <a
+            className="apk-download display"
+            href="/downloads/jadwalsib.apk"
+            download="jadwalsib.apk"
+          >
+            <svg className="apk-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>
+            <span className="apk-download-text">
+              Download APK Android
+              <small>v37 · 0,4 MB</small>
+            </span>
+          </a>
         </div>
         <nav className="main-nav" aria-label="Navigasi utama">
           <a href="/?tab=jadwal" className={tab === "jadwal" ? "active" : ""}><svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Jadwal</a>
