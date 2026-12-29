@@ -2,6 +2,7 @@ import { getData, getDataVersion } from "../lib/db.js";
 import { COMPETITIONS } from "../lib/seed.js";
 import Countdown from "./countdown.js";
 import PrediksiSkor from "./prediksi.js";
+import FilterAjang from "./filter-ajang.js";
 import SearchMatches from "./search.js";
 import PersibCharts from "./charts.js";
 import FeedbackSection from "./feedback.js";
@@ -61,6 +62,7 @@ function MatchCard({ match, isNext }) {
     <article
       className={`match-card ${match.home_away === "HOME" ? "card-home" : "card-away"}${finished ? " finished" : ""}${isNext ? " is-next" : ""}`}
       id={isNext ? "laga-berikutnya-kartu" : undefined}
+      data-competition={match.competition}
     >
       <div className="match-date">
         <strong>{match.match_date ? formatDateShort(match.match_date) : "TBD"}</strong>
@@ -246,14 +248,12 @@ export default async function HomePage({ searchParams }) {
   const tabMatches = data.matches.filter((m) =>
     tab === "hasil" ? m.status === "finished" : m.status !== "finished",
   );
-  const allVisible = visible(
-    [...tabMatches].sort((a, b) => {
+  const allVisible = [...tabMatches].sort((a, b) => {
       if (!a.match_date && !b.match_date) return a.sort_order - b.sort_order;
       if (!a.match_date) return 1;
       if (!b.match_date) return -1;
       return a.match_date.localeCompare(b.match_date) || a.sort_order - b.sort_order;
-    }),
-  );
+    });
 
   const leagueStandings = data.standings
     .filter((s) => s.competition === "super-league")
@@ -364,17 +364,7 @@ export default async function HomePage({ searchParams }) {
             </h2>
             <div className="section-note">Semua waktu WIB · HOME = kandang, AWAY = tandang</div>
           </div>
-          <div className="filter-row" role="navigation" aria-label="Filter ajang">
-            {filters.map(([value, label]) => (
-              <a
-                key={value}
-                href={value === "semua" ? `/?tab=${tab}` : `/?tab=${tab}&ajang=${value}`}
-                className={`filter-chip${filter === value ? " active" : ""}`}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
+          <FilterAjang tab={tab} initial={filter} />
 
           <p className="score-hint">
             {tab === "hasil"
@@ -382,6 +372,7 @@ export default async function HomePage({ searchParams }) {
               : "Jam kickoff tampil di kanan kartu; begitu laga selesai, posisi yang sama menampilkan skor dan kartunya pindah ke tab Hasil."}
           </p>
           {allVisible.length ? (
+            <>
             <div className="match-list">
               {allVisible.map((match) => (
                 <MatchCard
@@ -391,6 +382,8 @@ export default async function HomePage({ searchParams }) {
                 />
               ))}
             </div>
+            <p className="empty-note" id="jadwal-kosong" style={{ display: "none" }}>Tidak ada laga pada ajang ini.</p>
+            </>
           ) : (
             <p className="empty-note">Tidak ada laga pada ajang ini.</p>
           )}
