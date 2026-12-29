@@ -1077,3 +1077,20 @@ button.fb-star { cursor: pointer; }
 
 
 button.filter-chip { font: inherit; cursor: pointer; }
+
+/* Laga berikutnya: logo besar, nama kecil di bawah logo, VS di tengah;
+   ikon SVG putih pada baris info (tanggal/jam/stadion/penanda). */
+.next-match-teams { flex-direction: row; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 44px); }
+.next-team { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.next-team img { width: clamp(84px, 15vw, 124px); height: clamp(92px, 16.5vw, 136px); margin: 0; }
+.next-team-name { font-size: clamp(15px, 2.4vw, 19px); font-weight: 600; line-height: 1.2; color: #eaf2fb; }
+.next-vs { align-self: center; font-size: clamp(26px, 4vw, 40px); }
+.next-match-info span { display: inline-flex; align-items: center; gap: 7px; }
+.info-icon { width: 17px; height: 17px; flex: none; }
+@media (max-width: 760px) {
+  .next-match-teams { gap: 10px; }
+  .next-team img { width: 76px; height: 84px; }
+  .next-team-name { font-size: 14px; }
+  .next-vs { font-size: 24px; }
+  .info-icon { width: 15px; height: 15px; }
+}
