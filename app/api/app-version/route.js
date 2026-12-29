@@ -13,7 +13,7 @@ export function GET() {
     {
       versionCode: 38,
       versionName: "4.7",
-      apkUrl: "https://jadwalsib.v-project.web.id/downloads/JADWALSIB%21.apk",
+      apkUrl: "https://jadwalsib.v-project.web.id/api/download-apk?src=app-update",
       releaseNotes:
         "Data awal terbaru, klasemen real time, dan notifikasi update aplikasi.",
     },

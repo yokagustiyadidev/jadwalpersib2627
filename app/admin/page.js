@@ -11,6 +11,7 @@ const COMPETITION_LABEL = {
 export default function AdminPage() {
   const [pin, setPin] = useState("");
   const [data, setData] = useState(null);
+  const [downloads, setDownloads] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,6 +44,8 @@ export default function AdminPage() {
     try {
       const result = await callApi({ action: "list" });
       setData(result);
+      const stats = await callApi({ action: "downloadStats" }).catch(() => null);
+      setDownloads(stats?.downloads || null);
       setNotice(
         result.source === "database"
           ? "Terhubung ke database."
@@ -58,6 +61,8 @@ export default function AdminPage() {
   async function refresh() {
     const result = await callApi({ action: "list" });
     setData(result);
+    const stats = await callApi({ action: "downloadStats" }).catch(() => null);
+    setDownloads(stats?.downloads || null);
     setDrafts({});
   }
 
@@ -182,6 +187,47 @@ export default function AdminPage() {
           </form>
         ) : (
           <>
+            <section className="admin-card">
+              <h2 className="display">Unduhan APK</h2>
+              {downloads ? (
+                <>
+                  <p style={{ margin: "0 0 10px" }}>
+                    Total <strong>{downloads.total}</strong> unduhan · Hari ini{" "}
+                    <strong>{downloads.today}</strong> · Dari web{" "}
+                    <strong>{downloads.bySource?.web || 0}</strong> · Update dari aplikasi{" "}
+                    <strong>{downloads.bySource?.["app-update"] || 0}</strong>
+                    {downloads.bySource?.direct ? (
+                      <> · Langsung <strong>{downloads.bySource.direct}</strong></>
+                    ) : null}
+                  </p>
+                  <p style={{ margin: "0 0 12px", color: "#9db9d8" }}>
+                    Unduhan terakhir:{" "}
+                    {downloads.lastAt
+                      ? new Date(downloads.lastAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB"
+                      : "belum ada"}
+                    . Pencatatan mulai 29 Desember 2026; unduhan sebelumnya tidak terhitung.
+                  </p>
+                  <div className="admin-scroll">
+                    <table className="admin-table">
+                      <thead>
+                        <tr><th>Tanggal</th><th>Unduhan</th></tr>
+                      </thead>
+                      <tbody>
+                        {(downloads.last7Days || []).map((row) => (
+                          <tr key={row.date}>
+                            <td>{row.date}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              ) : (
+                <p style={{ margin: 0, color: "#9db9d8" }}>Statistik unduhan belum bisa dimuat.</p>
+              )}
+            </section>
+
             <section className="admin-card">
               <h2 className="display">Skor &amp; Status Laga</h2>
               <div className="admin-scroll">

@@ -284,7 +284,7 @@ export default async function HomePage({ searchParams }) {
           <div className="apk-download-wrap">
             <a
               className="apk-download display"
-              href="/downloads/JADWALSIB%21.apk"
+              href="/api/download-apk?src=web"
               download="JADWALSIB!.apk"
             >
               <svg className="apk-download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10.5 12 16l5.5-5.5M4 20h16"/></svg>

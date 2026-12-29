@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { addMatch, deleteFeedback, getData, listFeedback, restoreFeedback, updateBracket, updateFeedback, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
+import { addMatch, deleteFeedback, getApkDownloadStats, getData, listFeedback, restoreFeedback, updateBracket, updateFeedback, updateMatch, updatePerforma, updateStanding, updateStat } from "../../../lib/db.js";
 
 export const dynamic = "force-dynamic";
 
@@ -207,6 +207,10 @@ export async function POST(request) {
       const row = await deleteFeedback(body.id);
       if (!row) return NextResponse.json({ error: "Komentar tidak ditemukan." }, { status: 404 });
       return NextResponse.json({ ok: true, feedback: row });
+    }
+
+    if (body.action === "downloadStats") {
+      return NextResponse.json({ ok: true, downloads: await getApkDownloadStats() });
     }
 
     if (body.action === "listFeedback") {
