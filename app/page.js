@@ -432,13 +432,14 @@ export default async function HomePage({ searchParams }) {
           const stats = (data.stats || []).map((t) => ({ ...t, person: bySlug[t.slug], total: t.goals_league + t.goals_acl + t.goals_shopee }));
           const scorers = stats.filter((t) => t.total > 0).sort((a, b) => b.total - a.total || b.goals_league - a.goals_league);
           const assists = stats.filter((t) => t.assists_league > 0).sort((a, b) => b.assists_league - a.assists_league);
-          const row = (t, i, value, label) => (
+          const row = (t, i, value, label, detail) => (
             <div key={t.slug} className="stat-row">
               <span className="stat-rank display">{i + 1}</span>
               <img src={`/foto/${t.slug}?v=9`} alt={t.person?.name || t.slug} className="stat-photo" loading="lazy" />
               <span className="stat-name">
                 <strong>{t.person?.name || t.slug}</strong>
                 <small>{t.person?.position || ""}{t.person?.number ? ` · No. ${t.person.number}` : ""}</small>
+                {detail ? <small className="stat-detail">{detail}</small> : null}
               </span>
               <span className="stat-value display">{value}<small>{label}</small></span>
             </div>
@@ -451,7 +452,7 @@ export default async function HomePage({ searchParams }) {
                   <div className="section-note">Semua ajang · per 20 Desember 2026</div>
                 </div>
                 <div className="stat-list">
-                  {scorers.map((t, i) => row(t, i, t.total, `gol · Liga ${t.goals_league} · ACL ${t.goals_acl} · Shopee ${t.goals_shopee}`))}
+                  {scorers.map((t, i) => row(t, i, t.total, "gol", `Liga ${t.goals_league} · ACL Two ${t.goals_acl} · Shopee Cup ${t.goals_shopee}`))}
                 </div>
               </section>
               <section className="section" id="top-assist">
@@ -460,7 +461,7 @@ export default async function HomePage({ searchParams }) {
                   <div className="section-note">Super League · per 20 Desember 2026</div>
                 </div>
                 <div className="stat-list">
-                  {assists.map((t, i) => row(t, i, t.assists_league, "assist"))}
+                  {assists.map((t, i) => row(t, i, t.assists_league, "assist", ""))}
                 </div>
                 <p className="table-footnote">
                   Gol dihitung dari Super League, ACL Two, dan Shopee Cup. Assist hanya Super League,
